@@ -10,6 +10,7 @@ describe("AddonVersion.readReleaseVersion", function()
   it("drops the tag's v", function()
     assert.equal("1.1.1", readReleaseVersion("v1.1.1"))
     assert.equal("1.1.1", readReleaseVersion("1.1.1"))
+    assert.equal("1.2.1-beta.1", readReleaseVersion("v1.2.1-beta.1"))
   end)
 
   it("is nil for a dev build", function()
