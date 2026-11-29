@@ -29,7 +29,7 @@
   - Mac passed 2026-11-29: installed as a Forever beta, loaded with no errors, the cluster as before (libraries were already installed); dev link restored. The Windows PC install was dropped by the player: the Mac pass covers it
 
 ## 6. Public release
-- [ ] 6.1 Fix anything from the beta, add the `v1.2.1` CHANGELOG section, merge, tag
+- [x] 6.1 Fix anything from the beta, add the `v1.2.1` CHANGELOG section, merge, tag
   - From the Mac beta install: `/wasd version` said "Dev build." because the packager replaces its version placeholder in Lua files too, so the dev-build check compared the version with itself (in v1.2.0 as well). Fixed by treating any version starting with `@` as a dev build
   - From the Mac beta install: no icon in the AddOn List; added `Media/Icon.png` and `## IconTexture`
 - [ ] 6.2 CurseForge shows it as a **release**; the CurseForge app offers it as an update over the beta
