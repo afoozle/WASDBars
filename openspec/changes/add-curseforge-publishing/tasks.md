@@ -23,8 +23,8 @@
 
 ## 5. First beta
 - [x] 5.1 Add a CHANGELOG section for `v1.2.1-beta.1`, merge, tag it (uploaded 2026-11-28 as "1.60.1 beta")
-- [ ] 5.2 CurseForge shows the file as **beta**, tagged with the WoW Forever game version, with the CHANGELOG and LibEditMode and LibEditModeOverride as required dependencies
-  - So far: Beta, game version 1.60.1, under review; `libeditmode` and `libeditmodeoverride` slugs confirmed on CurseForge. Still to see once approved: the file's changelog and relations
+- [x] 5.2 CurseForge shows the file as **beta**, tagged with the WoW Forever game version, with the CHANGELOG and LibEditMode and LibEditModeOverride as required dependencies
+  - Approved 2026-11-29: Beta, flavour Forever, game version 1.60.1, the whole CHANGELOG as "What's new", and LibEditMode and LibEditModeOverride listed as Required Dependency
 - [ ] 5.3 Install through the CurseForge app on the Mac (Claude Code removes the dev symlink first and puts it back after, asking before deleting the installed folder) and on the Windows PC; both libraries come with it, the addon loads with no errors and the app doesn't warn about the wrong game flavour
 
 ## 6. Public release
