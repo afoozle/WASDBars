@@ -36,7 +36,7 @@ Each change builds on the ones before it. Grill the change's spec at the start o
 | 13 | `fix-what-is-wrong` ✅ done 2026-11-28, archived | changes to `edit-mode-setup`, `key-binding-setup`, `display-positioning` | Surgical fixes from the whole-repo review: per-character keybind restore, `/wasd setup layout` removed, wrong docs corrected |
 | 14 | `restructure-into-features` ✅ done 2026-11-28, archived | none (behaviour unchanged) | Feature folders; decisions in pure logic files tested without the game, thin game files; plain verb-first names |
 | 15 | `simplify-after-restructure` ✅ done 2026-11-28, archived | changes to `addon-foundation`, `display-positioning`, `edit-mode-setup`, `key-binding-setup`, `options-panel`, `wasd-layout`; retires `performance-recording` | Dead and overengineered code removed (about 1,770 executable lines, from 2,512 after the restructure), `/wasd perf` and `/wasd setup status` removed, complexity limit of 10; 13-15 built on one branch and released together as v1.2.0 |
-| 16 | `add-curseforge-publishing` | `curseforge-publishing` | Uploads to CurseForge (dependencies already declared in `.pkgmeta` by `add-layout-setup`) |
+| 16 | `add-curseforge-publishing` ✅ done 2026-11-29, archived | `curseforge-publishing` | Every tag uploads to CurseForge (beta for `-beta` tags), with the two libraries as required dependencies; the README is the listing. Beta v1.2.1-beta.1, then v1.2.1 |
 | 17 | `upstream-layout-copy` | none | Pull request to LibEditModeOverride: `AddLayout` copying a chosen layout, then swap WASDBars' own copy step for it |
 
 If the spike fails there is no fallback build: stop and rethink (for example, configure an existing bar addon into this shape and keep only the keybind and decoration parts).
@@ -92,7 +92,7 @@ WASDBars/                      repo root = addon folder
 - Anything that moves, sizes or reparents the action buttons or the cluster, or changes keybinds, goes through the combat queue: run now if out of combat, otherwise run on `PLAYER_REGEN_ENABLED` with a single "will apply after combat" message. Exception: setup and restore refuse in combat instead
 
 ### Versioning
-Releases are built from `v*` tags by GitHub Actions with the BigWigs packager (`.pkgmeta`) and published as GitHub Releases; see CLAUDE.md for the steps. The TOC has `## Version: @project-version@`; the packager replaces it with the tag, and in a git checkout `/wasd version` shows "Dev build."
+Releases are built from `v*` tags by GitHub Actions with the BigWigs packager (`.pkgmeta`) and published as GitHub Releases and on CurseForge (https://www.curseforge.com/wow/addons/wasdbars); see CLAUDE.md for the steps. The TOC has `## Version: @project-version@`; the packager replaces it with the tag (in every packaged file, so Lua must never spell that placeholder out), and in a git checkout `/wasd version` shows "Dev build."
 
 ### Testing Strategy
 - **Unit tests (busted):** every logic file, run locally with `make check`, with plain data (no fakes of the game). GitHub Actions runs the same checks on every push and pull request.
@@ -116,7 +116,7 @@ Releases are built from `v*` tags by GitHub Actions with the BigWigs packager (`
   - SavedVariables (written on `/reload`, logout or exit): `_forever_/WTF/Account/AFOOZLE/SavedVariables/` (`WASDBars.lua`, BugGrabber's errors in `!BugGrabber.lua`)
   - Taint log: `_forever_/Logs/taint.log` (only if `/console taintLog 1` is on and something was tainted)
   - Test characters: Zoolefa (druid, level 21, no mount until about level 40) and Deutscheb (rogue alt)
-- **Windows PC:** installs from GitHub by following `INSTALL.md` (a release zip or a git clone in the Forever AddOns folder; LibEditMode and LibEditModeOverride through CurseForge).
+- **Windows PC:** installs WASDBars through the CurseForge app, like any other addon (or from GitHub by following `INSTALL.md`).
 - WASDBars settings are account-wide on each machine (`SavedVariables: WASDBarsDB`); they don't sync between machines. Keybinds follow the game's own keybind saving.
 
 ## Domain Context

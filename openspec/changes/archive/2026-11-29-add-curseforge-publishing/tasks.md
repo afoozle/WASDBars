@@ -19,7 +19,7 @@
 - [x] 4.1 Description: `README.md` (design.md section 5); development notes moved to `CONTRIBUTING.md`
 - [x] 4.2 Icon: keycaps drawn in code, the player picked the lit keyboard (`docs/images/icon.png`, 512×512)
 - [x] 4.3 Screenshots: before setup, setup window, after setup (`docs/images/screenshots/`)
-- [ ] 4.4 Paste description, icon and screenshots into the CurseForge project page
+- [x] 4.4 Paste description, icon and screenshots into the CurseForge project page
 
 ## 5. First beta
 - [x] 5.1 Add a CHANGELOG section for `v1.2.1-beta.1`, merge, tag it (uploaded 2026-11-28 as "1.60.1 beta")
@@ -32,6 +32,7 @@
 - [x] 6.1 Fix anything from the beta, add the `v1.2.1` CHANGELOG section, merge, tag
   - From the Mac beta install: `/wasd version` said "Dev build." because the packager replaces its version placeholder in Lua files too, so the dev-build check compared the version with itself (in v1.2.0 as well). Fixed by treating any version starting with `@` as a dev build
   - From the Mac beta install: no icon in the AddOn List; added `Media/Icon.png` and `## IconTexture`
-- [ ] 6.2 CurseForge shows it as a **release**; the CurseForge app offers it as an update over the beta
+- [x] 6.2 CurseForge shows it as a **release**; the CurseForge app offers it as an update over the beta
+  - Approved 2026-11-29 as a Release about 4 minutes after the tag push, with no manual review. The app update over the beta wasn't checked: the Mac runs the dev link
 - [x] 6.3 `INSTALL.md`: CurseForge as the first way to install; drop "(coming soon)" from the README
-- [ ] 6.4 Archive this change
+- [x] 6.4 Archive this change
