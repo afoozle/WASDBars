@@ -1,6 +1,7 @@
 ## Interface: 16001
 ## Title: WASDBars
 ## Notes: Arranges action bar 1's buttons in the shape of the keys around WASD.
+## IconTexture: Interface\AddOns\WASDBars\Media\Icon.png
 ## Author: Matt
 ## X-License: MIT
 ## Version: @project-version@
