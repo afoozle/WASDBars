@@ -2,6 +2,16 @@
 
 All notable changes to WASDBars. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.2.1] - 2026-11-29
+
+Now on CurseForge as a full release.
+
+### Added
+- WASDBars has an icon in the AddOn List.
+
+### Fixed
+- `/wasd version` shows the version in downloaded copies, instead of "Dev build."
+
 ## [1.2.1-beta.1] - 2026-11-28
 
 First upload to CurseForge, as a beta. No changes to the addon itself.

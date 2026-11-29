@@ -103,7 +103,7 @@ Yes. Open Edit Mode, select WASDBars and use the Scale slider. Go wild.
 
 ## Installing
 
-Install it with the CurseForge app (coming soon), which brings in LibEditMode and LibEditModeOverride for you. Or download the latest zip from [Releases](https://github.com/afoozle/WASDBars/releases/latest) and follow **[INSTALL.md](INSTALL.md)** (Windows and macOS).
+Install it with the [CurseForge app](https://www.curseforge.com/wow/addons/wasdbars), which brings in LibEditMode and LibEditModeOverride for you. Or download the latest zip from [Releases](https://github.com/afoozle/WASDBars/releases/latest) and follow **[INSTALL.md](INSTALL.md)** (Windows and macOS).
 
 ## Developing
 

@@ -25,13 +25,13 @@
 - [x] 5.1 Add a CHANGELOG section for `v1.2.1-beta.1`, merge, tag it (uploaded 2026-11-28 as "1.60.1 beta")
 - [x] 5.2 CurseForge shows the file as **beta**, tagged with the WoW Forever game version, with the CHANGELOG and LibEditMode and LibEditModeOverride as required dependencies
   - Approved 2026-11-29: Beta, flavour Forever, game version 1.60.1, the whole CHANGELOG as "What's new", and LibEditMode and LibEditModeOverride listed as Required Dependency
-- [ ] 5.3 Install through the CurseForge app on the Mac (Claude Code removes the dev symlink first and puts it back after, asking before deleting the installed folder) and on the Windows PC; both libraries come with it, the addon loads with no errors and the app doesn't warn about the wrong game flavour
-  - Mac passed 2026-11-29: installed as a Forever beta, loaded with no errors, the cluster as before (libraries were already installed); dev link restored. Still to do: the Windows PC
+- [x] 5.3 Install through the CurseForge app on the Mac (Claude Code removes the dev symlink first and puts it back after, asking before deleting the installed folder) and on the Windows PC; both libraries come with it, the addon loads with no errors and the app doesn't warn about the wrong game flavour
+  - Mac passed 2026-11-29: installed as a Forever beta, loaded with no errors, the cluster as before (libraries were already installed); dev link restored. The Windows PC install was dropped by the player: the Mac pass covers it
 
 ## 6. Public release
 - [ ] 6.1 Fix anything from the beta, add the `v1.2.1` CHANGELOG section, merge, tag
   - From the Mac beta install: `/wasd version` said "Dev build." because the packager replaces its version placeholder in Lua files too, so the dev-build check compared the version with itself (in v1.2.0 as well). Fixed by treating any version starting with `@` as a dev build
   - From the Mac beta install: no icon in the AddOn List; added `Media/Icon.png` and `## IconTexture`
 - [ ] 6.2 CurseForge shows it as a **release**; the CurseForge app offers it as an update over the beta
-- [ ] 6.3 `INSTALL.md`: CurseForge as the first way to install; drop "(coming soon)" from the README
+- [x] 6.3 `INSTALL.md`: CurseForge as the first way to install; drop "(coming soon)" from the README
 - [ ] 6.4 Archive this change

@@ -2,7 +2,11 @@
 
 Written so that a person, or an AI agent such as Claude Code given only "install this addon: https://github.com/afoozle/WASDBars", can install it on Windows or macOS.
 
-WASDBars is an addon for **World of Warcraft: Forever** only (interface `16001`). Install a release (recommended) or a git clone of this repository (for unreleased work).
+WASDBars is an addon for **World of Warcraft: Forever** only (interface `16001`).
+
+**Easiest: the CurseForge app.** In the app, pick World of Warcraft, select the **Forever** version, search **"WASDBars"** and install it ([project page](https://www.curseforge.com/wow/addons/wasdbars)). The app installs LibEditMode and LibEditModeOverride with it and keeps everything updated. Agents: suggest this to the player first; it's done in the app, not from a script.
+
+Without the app, install a release or a git clone of this repository (for unreleased work), as below.
 
 ## Summary
 1. Find the Forever AddOns folder.
