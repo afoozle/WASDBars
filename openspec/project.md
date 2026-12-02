@@ -37,7 +37,8 @@ Each change builds on the ones before it. Grill the change's spec at the start o
 | 14 | `restructure-into-features` ✅ done 2026-11-28, archived | none (behaviour unchanged) | Feature folders; decisions in pure logic files tested without the game, thin game files; plain verb-first names |
 | 15 | `simplify-after-restructure` ✅ done 2026-11-28, archived | changes to `addon-foundation`, `display-positioning`, `edit-mode-setup`, `key-binding-setup`, `options-panel`, `wasd-layout`; retires `performance-recording` | Dead and overengineered code removed (about 1,770 executable lines, from 2,512 after the restructure), `/wasd perf` and `/wasd setup status` removed, complexity limit of 10; 13-15 built on one branch and released together as v1.2.0 |
 | 16 | `add-curseforge-publishing` ✅ done 2026-11-29, archived | `curseforge-publishing` | Every tag uploads to CurseForge (beta for `-beta` tags), with the two libraries as required dependencies; the README is the listing. Beta v1.2.1-beta.1, then v1.2.1 |
-| 17 | `upstream-layout-copy` | none | Pull request to LibEditModeOverride: `AddLayout` copying a chosen layout, then swap WASDBars' own copy step for it |
+| 17 | `keybinds-follow-layout` | changes to `key-binding-setup`, `edit-mode-setup` | The keys are temporary keybinds that follow the WASDBars layout, so each character chooses them with its layout; Shift-C opens the character sheet; saved keybinds and key copies are gone; the setup window shows a picture of the new keys. v1.3.0 |
+| 18 | `upstream-layout-copy` | none | Pull request to LibEditModeOverride: `AddLayout` copying a chosen layout, then swap WASDBars' own copy step for it |
 
 If the spike fails there is no fallback build: stop and rethink (for example, configure an existing bar addon into this shape and keep only the keybind and decoration parts).
 
@@ -85,7 +86,7 @@ WASDBars/                      repo root = addon folder
 ### Architecture Patterns
 - The addon **arranges the game's own action buttons**; it never creates action buttons, and never manages spells or macros. Everything an action button does (feedback, form following, drag and drop) is the game's
 - The addon only adds to the game's functions with `hooksecurefunc`; it never replaces them
-- The addon changes keybinds only through setup and restore, only after the player confirms, and only the keys listed in the keybind layout below
+- The addon never changes saved keybinds. While a character is on the WASDBars layout it sets the keys listed in the keybind layout below as temporary keybinds (never saved), and clears them on any other layout
 - The addon only ever writes its own account-wide "WASDBars" Edit Mode layout, and only after the player confirms setup (`add-layout-setup`); it never changes another layout. The cluster is its own Edit Mode element through LibEditMode
 - Being on the WASDBars layout is the player's consent: action bar 1's buttons are in the cluster only while it is active, and back on action bar 1 on any other layout. The same goes for the mouse fix (on the WASDBars layout, action bar 1's empty frame and its Edit Mode selection stop catching the mouse, because action bar 2 sits on top of it) and for replacing action bar 1 with action bar 2 (action bar 1 see-through, action bar 1's art drawn on action bar 2)
 - `/wasd restore` switches a character back to its layout from before setup (so the buttons go back to action bar 1) and, if the player says yes, the keys
@@ -130,7 +131,8 @@ Releases are built from `v*` tags by GitHub Actions with the BigWigs packager (`
   | Q, E, R, T, F, G, Z, X, C, V | `ACTIONBUTTON1`–`10` | Action bar 1 (changes with form) |
   | Mouse front side button (usually `BUTTON5`) | `ACTIONBUTTON11` | Action bar 1 |
   | Mouse back side button (usually `BUTTON4`) | `ACTIONBUTTON12` | Action bar 1 |
-  | W, A, S, D | movement | – |
+  | Shift-C | `TOGGLECHARACTER0` | Character sheet (C goes to the cluster) |
+| W, A, S, D | movement | – |
 
 - The number row is shown by the game's own action bar 2. WASDBars never draws it; setup turns it on and places it exactly on action bar 1 in the WASDBars layout.
 - Keybind labels on the buttons are the game's own text, restyled larger and centred, with mouse buttons shortened ("Mouse Button 5" → M5).
@@ -138,7 +140,7 @@ Releases are built from `v*` tags by GitHub Actions with the BigWigs packager (`
 
 ## Important Constraints
 - **Combat lockdown:** the game's action buttons (and the frame holding them) cannot be moved, resized, reparented or shown/hidden by addon code in combat, and `SetBinding` cannot be called in combat. Touching them carelessly can make the game block actions ("Interface action blocked").
-- Never change a keybind without the player confirming; always show what will be replaced.
+- Never change saved keybinds. Setup shows what the keys do on the WASDBars layout and what loses its key there before the player confirms.
 - Fail quietly: no chat spam, no errors with Lua error reporting off.
 
 ## External Dependencies

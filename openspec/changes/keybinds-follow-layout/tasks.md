@@ -1,0 +1,41 @@
+# Tasks: Keybinds follow the layout
+
+## 0. Before starting
+- [x] 0.1 Grill (2026-12-03, `design.md`)
+- [ ] 0.2 Player runs `/wasd restore` on `main` (v1.2 behaviour), answering Yes to the keybinds, on Zoolefa and Deutscheb
+
+## 1. Spike (throwaway branch `keybinds-follow-layout-spike`)
+- [ ] 1.1 Temporary keybinds for the 25 keys on the WASDBars layout, cleared off it
+- [ ] 1.2 In game: labels on the cluster and action bar 2 show Q…V, M4/M5 and 1…=, update on layout switch and after `/reload`; the keys fire the right buttons; Shift-C opens the character sheet
+- [ ] 1.3 Key picture, frames version, in its own files
+- [ ] 1.4 Key picture, PNG version (SVG source + exported PNG), in its own files
+- [ ] 1.5 Player compares both and chooses; record the choice and the label finding in `design.md`; delete the spike branch
+
+## 2. Keys follow the layout
+- [ ] 2.1 Test first: the temporary keybind list (24 keys + Shift-C) from the key groups
+- [ ] 2.2 Set and clear the temporary keybinds in the layout follow, through the combat queue
+- [ ] 2.3 Labels: fix them from WASDBars' key list if the spike found them wrong
+- [ ] 2.4 Remove saving keybinds, `KeybindCopies`, `copyKeybinds`, `findRestoreChanges`, their tests, and `keyCopies`/`keyCopy` saved data
+
+## 3. Setup and restore
+- [ ] 3.1 Setup window: Keys heading only with the layout steps; key picture (the kept version); actions with no key on the layout
+- [ ] 3.2 First-time offer and `/wasd setup` look only at the layout
+- [ ] 3.3 Restore: drop the keybind popup
+- [ ] 3.4 `/wasd help` and setup/offer wording
+
+## 4. Docs
+- [ ] 4.1 Specs: `key-binding-setup`, `edit-mode-setup` (and `wasd-layout` if 2.3 is needed); update Purpose lines in `openspec/specs/`
+- [ ] 4.2 README, FAQ, INSTALL; CHANGELOG with how to put v1.2 keys back
+- [ ] 4.3 `openspec validate keybinds-follow-layout`, `make check`
+
+## 5. In game
+Keybind and action-button code changed, so all of these:
+- [ ] 5.1 Fresh character (Deutscheb): setup window shows the key picture and the actions losing a key; Set up, reload; Q…V, M4/M5, 1…= fire the right buttons, labels right, Shift-C opens the character sheet
+- [ ] 5.2 Second character not on the WASDBars layout (Zoolefa before setup): its keys are its saved ones (C opens the character sheet, 1 fires action bar 1)
+- [ ] 5.3 Switch layouts in Edit Mode: keys and labels follow both ways, no reload
+- [ ] 5.4 `/reload` and log out/in on the WASDBars layout: keys still set
+- [ ] 5.5 Druid forms: Q…V follow Bear, Cat and Prowl; number row stays on action bar 2
+- [ ] 5.6 Reload during combat on the WASDBars layout: keys apply after combat with one message, nothing blocked
+- [ ] 5.7 `/wasd restore`: one popup, layout back, keys back to the saved ones
+- [ ] 5.8 Game's Key Bindings menu shows the saved keys unchanged throughout
+- [ ] 5.9 No errors in `!BugGrabber.lua`
