@@ -1,5 +1,4 @@
 local ADDON, ns = ...
-local KeybindCopies = ns.KeybindCopies
 local LayoutList = ns.LayoutList
 local WasdLayoutSettings = ns.WasdLayoutSettings
 local SetupSteps = ns.SetupSteps
@@ -9,7 +8,8 @@ local Setup = {}
 ns.Setup = Setup
 
 -- The setup flow and the first-time offer. Setup changes only the account-wide
--- "WASDBars" Edit Mode layout, the setup keys, and whether action bar 2 is on.
+-- "WASDBars" Edit Mode layout and whether action bar 2 is on; the keys follow
+-- the layout (Keybinds/Keybinds.lua).
 local WASD_LAYOUT_NAME = WasdLayoutSettings.WASD_LAYOUT_NAME
 local OFFER_POPUP = "WASDBARS_OFFER_SETUP"
 -- the cluster's bottom edge on a new layout, in screen units, and the space
@@ -51,14 +51,17 @@ local function isStepNeeded(neededSetup, stepName)
   return SetupSteps.isStepNeeded(neededSetup.neededLayoutSteps, stepName)
 end
 
--- What /wasd restore puts back: the layout and action bar 2, and the keys.
-local function saveRestorePoints(neededSetup, allLayouts, groupsToChange)
-  if isStepNeeded(neededSetup, "createWasdLayout") or isStepNeeded(neededSetup, "switchToWasdLayout") then
+-- Whether setup moves the character onto the WASDBars layout, rather than
+-- fixing the one it's on.
+local function isMovingOntoWasdLayout(neededSetup)
+  return isStepNeeded(neededSetup, "createWasdLayout") or isStepNeeded(neededSetup, "switchToWasdLayout")
+end
+
+-- What /wasd restore puts back: the layout and action bar 2.
+local function saveRestorePoint(neededSetup, allLayouts)
+  if isMovingOntoWasdLayout(neededSetup) then
     local activeLayoutName = LayoutList.findActiveLayout(allLayouts).layoutName
     RestoreSteps.saveRestorePointOnce(ns.db.restore, UnitGUID("player"), activeLayoutName, ns.MainBarReplacement.isActionBar2On())
-  end
-  if #groupsToChange > 0 then
-    KeybindCopies.saveKeybindCopyOnce(ns.db.keyCopies, ns.Keybinds.findCopyOwner(), ns.Keybinds.copyCurrentKeybinds())
   end
 end
 
@@ -101,14 +104,9 @@ local function placeClusterAndChatWindow(neededSetup, wasdLayout)
 end
 
 -- Applying a layout from addon code taints the game's bar code (the stance
--- bar is blocked in combat) until the UI reloads, so setup asks for a reload
--- when it changed the layout or action bar 2's setting. Keybinds alone don't.
-local function finishSetup(neededSetup)
-  if #neededSetup.neededLayoutSteps > 0 then
-    ns.SetupWindow.askForReload("Set up")
-  else
-    ns.ChatMessages.printMessage("Set up.")
-  end
+-- bar is blocked in combat) until the UI reloads, so setup always asks for a reload.
+local function finishSetup()
+  ns.SetupWindow.askForReload("Set up")
 end
 
 -- Second pass, once the first save has been laid out: action bar 2 onto
@@ -124,11 +122,11 @@ local function placeActionBar2(neededSetup)
     placeClusterAndChatWindow(neededSetup, wasdLayout)
   end
   ns.EditModeLayouts.saveAllLayouts(allLayouts)
-  finishSetup(neededSetup)
+  finishSetup()
 end
 
 -- When Set up is clicked in the setup window.
-local function runSetup(neededSetup, groupsToChange)
+local function runSetup(neededSetup)
   if ns.SetupGuards.refuseLayoutChange("set up", "setup") then
     return
   end
@@ -137,18 +135,15 @@ local function runSetup(neededSetup, groupsToChange)
     ns.ChatMessages.printMessage("You have the most Edit Mode layouts the game allows. Delete one, then run /wasd setup.")
     return
   end
-  saveRestorePoints(neededSetup, allLayouts, groupsToChange)
+  saveRestorePoint(neededSetup, allLayouts)
   if SetupSteps.isLayoutChangeNeeded(neededSetup.neededLayoutSteps) then
     changeLayout(neededSetup, allLayouts)
   end
   if isStepNeeded(neededSetup, "turnOnActionBar2") then
     ns.MainBarReplacement.turnOnActionBar2()
   end
-  if #groupsToChange > 0 then
-    ns.Keybinds.applyKeybindChanges(groupsToChange)
-  end
   if not isStepNeeded(neededSetup, "placeActionBar2OnActionBar1") then
-    finishSetup(neededSetup)
+    finishSetup()
     return
   end
   -- action bar 2 is measured after the game has laid out the first save
@@ -165,8 +160,7 @@ function Setup.openSetupWindow()
     return
   end
   local neededSetup = findNeededSetup()
-  local groupsToChange = ns.Keybinds.findGroupsToChange()
-  if #neededSetup.neededLayoutSteps == 0 and #groupsToChange == 0 then
+  if #neededSetup.neededLayoutSteps == 0 then
     ns.ChatMessages.printMessage("Everything is set up.")
     return
   end
@@ -174,15 +168,16 @@ function Setup.openSetupWindow()
   for i, stepName in ipairs(neededSetup.neededLayoutSteps) do
     neededLayoutStepTexts[i] = SetupSteps.describeLayoutStep(stepName, neededSetup.currentLayoutState)
   end
-  local actionsLosingTheirKey = ns.Keybinds.findActionsLosingTheirKey(groupsToChange)
-  ns.SetupWindow.showSetupChanges(neededLayoutStepTexts, groupsToChange, actionsLosingTheirKey, function()
-    runSetup(neededSetup, groupsToChange)
+  -- the keys are shown only when they'll change: moving onto the layout
+  local actionsLosingTheirKey = isMovingOntoWasdLayout(neededSetup) and ns.Keybinds.findActionsLosingTheirKey() or nil
+  ns.SetupWindow.showSetupChanges(neededLayoutStepTexts, actionsLosingTheirKey, function()
+    runSetup(neededSetup)
   end)
 end
 
 StaticPopupDialogs[OFFER_POPUP] = {
   text = "Set up WASDBars?\n\nIt moves action bar 1's buttons into the WASD shape, "
-    .. "makes a WASDBars Edit Mode layout and binds your keys. "
+    .. "with the keys around WASD to match, on its own WASDBars Edit Mode layout. "
     .. "You'll see every change before anything happens.",
   button1 = "Set up",
   button2 = "Not now",
@@ -194,8 +189,7 @@ StaticPopupDialogs[OFFER_POPUP] = {
   hideOnEscape = true,
 }
 
--- Setup is offered once per character, when its keys or its layout aren't set
--- up. Otherwise, a character not on the WASDBars layout gets a one-line
+-- Setup is offered once per character, when its layout isn't set up. Otherwise, a character not on the WASDBars layout gets a one-line
 -- reminder at every login. The realm name isn't ready yet at PLAYER_LOGIN; the GUID is.
 local function offerSetupOrRemind()
   local neededSetup = findNeededSetup()
@@ -203,8 +197,7 @@ local function offerSetupOrRemind()
     return
   end
   local playerGuid = UnitGUID("player")
-  local isAnythingLeftToSetUp = #neededSetup.neededLayoutSteps > 0 or #ns.Keybinds.findGroupsToChange() > 0
-  if not ns.db.setupOffered[playerGuid] and isAnythingLeftToSetUp then
+  if not ns.db.setupOffered[playerGuid] and #neededSetup.neededLayoutSteps > 0 then
     ns.CombatQueue.runOutOfCombat("setup-offer", function()
       ns.db.setupOffered[playerGuid] = true
       StaticPopup_Show(OFFER_POPUP)

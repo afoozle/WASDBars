@@ -7,6 +7,9 @@ ns.SetupWindow = SetupWindow
 -- the close button and Escape do nothing.
 local WINDOW_WIDTH, PADDING, INDENT = 440, 18, 16
 local GOLD, ORANGE, WHITE = { 1, 0.82, 0 }, { 1, 0.5, 0.25 }, { 1, 1, 1 }
+-- Media/KeyPicture.png, drawn from docs/images/key-picture.svg; shown at half its size
+local KEY_PICTURE_PATH = "Interface\\AddOns\\WASDBars\\Media\\KeyPicture.png"
+local KEY_PICTURE_WIDTH, KEY_PICTURE_HEIGHT = 400, 200
 
 local setupWindow
 -- runs when Set up is clicked
@@ -47,6 +50,9 @@ local function createSetupWindow()
   table.insert(UISpecialFrames, window:GetName())
   window.TitleText:SetText("Set up WASDBars")
   window.fontStrings = {}
+  window.keyPicture = window:CreateTexture(nil, "ARTWORK")
+  window.keyPicture:SetTexture(KEY_PICTURE_PATH)
+  window.keyPicture:SetSize(KEY_PICTURE_WIDTH, KEY_PICTURE_HEIGHT)
   createButton(window, "Set up", runSetUp):SetPoint("BOTTOMRIGHT", window, "BOTTOM", -6, 14)
   createButton(window, "Not now", hideSetupWindow):SetPoint("BOTTOMLEFT", window, "BOTTOM", 6, 14)
   return window
@@ -95,30 +101,36 @@ local function describeActionsLosingTheirKey(actionsLosingTheirKey)
   return table.concat(descriptions, ", ")
 end
 
-local function addKeybindLines(groupsToChange, actionsLosingTheirKey)
+local function addKeyPicture()
+  setupWindow.keyPicture:ClearAllPoints()
+  setupWindow.keyPicture:SetPoint("TOP", 0, -nextLineY)
+  setupWindow.keyPicture:Show()
+  nextLineY = nextLineY + KEY_PICTURE_HEIGHT + 8
+end
+
+local function addKeybindLines(actionsLosingTheirKey)
   addHeading("Keys")
-  for _, groupChanges in ipairs(groupsToChange) do
-    addLine("GameFontNormal", groupChanges.group.heading, 2, GOLD)
-    addLine("GameFontHighlight", groupChanges.group.detail, 8)
-  end
+  addLine("GameFontHighlight", "While you're on the WASDBars layout:", 4)
+  addKeyPicture()
   if #actionsLosingTheirKey > 0 then
-    addLine("GameFontNormal", "These will no longer have a key:", 4, ORANGE)
+    addLine("GameFontNormal", "These have no key on the WASDBars layout:", 4, ORANGE)
     addLine("GameFontHighlight", describeActionsLosingTheirKey(actionsLosingTheirKey), 4)
     addLine("GameFontDisableSmall", "Rebind them in Key Bindings if you use them.", 8)
   end
 end
 
 -- neededLayoutStepTexts: SetupSteps.describeLayoutStep for each step;
--- groupsToChange and actionsLosingTheirKey: Keybinds.lua. Shown again, it is
--- filled with the new changes.
-function SetupWindow.showSetupChanges(neededLayoutStepTexts, groupsToChange, actionsLosingTheirKey, runSetup)
+-- actionsLosingTheirKey: Keybinds.findActionsLosingTheirKey, or nil to leave
+-- out the Keys heading. Shown again, it is filled with the new changes.
+function SetupWindow.showSetupChanges(neededLayoutStepTexts, actionsLosingTheirKey, runSetup)
   setupWindow = setupWindow or createSetupWindow()
   lineCount, nextLineY = 0, 34
+  setupWindow.keyPicture:Hide()
   if #neededLayoutStepTexts > 0 then
     addLayoutLines(neededLayoutStepTexts)
   end
-  if #groupsToChange > 0 then
-    addKeybindLines(groupsToChange, actionsLosingTheirKey)
+  if actionsLosingTheirKey then
+    addKeybindLines(actionsLosingTheirKey)
   end
   for i = lineCount + 1, #setupWindow.fontStrings do
     setupWindow.fontStrings[i]:Hide()

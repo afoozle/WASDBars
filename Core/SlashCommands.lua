@@ -7,8 +7,8 @@ ns.SlashCommands = SlashCommands
 local HELP_LINES = {
   { command = "help", help = "list these commands" },
   { command = "options", help = "open the WASDBars options" },
-  { command = "restore", help = "switch back to your layout from before setup, and optionally your keybinds" },
-  { command = "setup", help = "set up the WASDBars layout and keybinds" },
+  { command = "restore", help = "switch back to your layout from before setup, and your own keys" },
+  { command = "setup", help = "set up the WASDBars layout and its keys" },
   { command = "version", help = "show the addon version" },
 }
 

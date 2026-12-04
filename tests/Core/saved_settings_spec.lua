@@ -29,10 +29,9 @@ describe("SavedSettings", function()
     end)
   end)
 
-  it("moves v1.1.0's single key copy to the account's", function()
-    local savedSettings = { keyCopy = { Q = "STRAFELEFT" }, keyCopies = {} }
-    SavedSettings.moveV110KeybindCopyToAccount(savedSettings)
-    assert.same({ account = { Q = "STRAFELEFT" } }, savedSettings.keyCopies)
-    assert.is_nil(savedSettings.keyCopy)
+  it("removes the key copies v1.1 and v1.2 kept", function()
+    local savedSettings = { keyCopy = { Q = "STRAFELEFT" }, keyCopies = { account = { Q = false } }, layouts = {} }
+    SavedSettings.removeKeybindCopies(savedSettings)
+    assert.same({ layouts = {} }, savedSettings)
   end)
 end)

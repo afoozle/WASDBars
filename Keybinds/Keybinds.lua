@@ -1,12 +1,17 @@
 local ADDON, ns = ...
 local KeybindGroups = ns.KeybindGroups
 local KeybindPlan = ns.KeybindPlan
-local KeybindCopies = ns.KeybindCopies
 local Keybinds = {}
 ns.Keybinds = Keybinds
 
--- The game's keybinds for the setup keys. Applying and restoring them is out
--- of combat only; their callers refuse in combat (Setup/SetupGuards.lua).
+-- The setup keys as temporary keybinds (SetOverrideBinding) while on the
+-- WASDBars layout: never saved, so the game's own keybinds are never changed,
+-- and gone on any other layout. The game labels buttons with their saved keys
+-- only (GetBindingKey ignores temporary keybinds), so while they are set,
+-- WASDBars labels each button with the key that fires it.
+local keybindOwner = CreateFrame("Frame", "WASDBarsKeybindOwner")
+local keysOfButtonNames = KeybindPlan.mapButtonNamesToKeys(KeybindGroups)
+local areTemporaryKeybindsSet = false
 
 -- { [key] = action } for every setup key that has one.
 local function readCurrentActions()
@@ -45,13 +50,10 @@ local function findFormName(stanceButtonNumber)
   return spellId and C_Spell.GetSpellName(spellId)
 end
 
--- The groups with keys left to change (KeybindPlan.findGroupsToChange).
-function Keybinds.findGroupsToChange()
-  return KeybindPlan.findGroupsToChange(KeybindGroups, readCurrentActions())
-end
-
--- KeybindPlan.findActionsLosingTheirKey, with each action's name for the window.
-function Keybinds.findActionsLosingTheirKey(groupsToChange)
+-- KeybindPlan.findActionsLosingTheirKey, from the saved keybinds, with each
+-- action's name for the setup window.
+function Keybinds.findActionsLosingTheirKey()
+  local groupsToChange = KeybindPlan.findGroupsToChange(KeybindGroups, readCurrentActions())
   local actionsLosingTheirKey = KeybindPlan.findActionsLosingTheirKey(groupsToChange, readKeysOfEachAction(groupsToChange))
   for _, actionLosingItsKey in ipairs(actionsLosingTheirKey) do
     actionLosingItsKey.actionName = Keybinds.nameAction(actionLosingItsKey.action)
@@ -59,35 +61,55 @@ function Keybinds.findActionsLosingTheirKey(groupsToChange)
   return actionsLosingTheirKey
 end
 
--- Saves to whichever binding set the character already uses (account or character).
-function Keybinds.applyKeybindChanges(groupsToChange)
-  for _, groupChanges in ipairs(groupsToChange) do
-    for _, keybindChange in ipairs(groupChanges.keybindChanges) do
-      SetBinding(keybindChange.key, keybindChange.wantedAction)
+-- After the game's UpdateHotkeys.
+local function labelButtonWithItsKey(button)
+  if areTemporaryKeybindsSet then
+    button.HotKey:SetText(GetBindingText(keysOfButtonNames[button:GetName()], 1))
+    button.HotKey:Show()
+  end
+end
+
+-- The game's UPDATE_BINDINGS alone leaves the saved keys showing.
+local function refreshButtonLabels()
+  for buttonName in pairs(keysOfButtonNames) do
+    local button = _G[buttonName]
+    button:UpdateHotkeys(button.buttonType)
+  end
+end
+
+local function setTemporaryKeybinds()
+  areTemporaryKeybindsSet = true
+  ClearOverrideBindings(keybindOwner)
+  for _, group in ipairs(KeybindGroups) do
+    for _, keybind in ipairs(group.keybinds) do
+      SetOverrideBinding(keybindOwner, false, keybind.key, keybind.action)
     end
   end
-  SaveBindings(GetCurrentBindingSet())
+  refreshButtonLabels()
 end
 
-function Keybinds.copyCurrentKeybinds()
-  return KeybindPlan.copyKeybinds(KeybindGroups, readCurrentActions())
+local function clearTemporaryKeybinds()
+  areTemporaryKeybindsSet = false
+  ClearOverrideBindings(keybindOwner)
+  refreshButtonLabels()
 end
 
--- keybindCopy: from copyCurrentKeybinds.
-function Keybinds.restoreKeybinds(keybindCopy)
-  for _, restoreChange in ipairs(KeybindPlan.findRestoreChanges(keybindCopy)) do
-    if restoreChange.action then
-      SetBinding(restoreChange.key, restoreChange.action)
-    else
-      SetBinding(restoreChange.key)
-    end
+-- At login, before the cluster hooks the same buttons: hooks run in the order
+-- they're added, so the cluster then restyles the label and shortens
+-- "Mouse Button 5" to M5.
+function Keybinds.labelButtonsWithTheirKeys()
+  for buttonName in pairs(keysOfButtonNames) do
+    hooksecurefunc(_G[buttonName], "UpdateHotkeys", labelButtonWithItsKey)
   end
-  SaveBindings(GetCurrentBindingSet())
 end
 
--- Whose key copy this character uses (KeybindCopies.findCopyOwner).
-function Keybinds.findCopyOwner()
-  return KeybindCopies.findCopyOwner(GetCurrentBindingSet(), CHARACTER_BINDINGS, UnitGUID("player"))
+-- Both directions share one combat queue job name, so only the last one asked for runs.
+function Keybinds.setKeybindsForWasdLayout()
+  ns.CombatQueue.runOutOfCombat("keybinds", setTemporaryKeybinds)
+end
+
+function Keybinds.clearKeybindsForWasdLayout()
+  ns.CombatQueue.runOutOfCombat("keybinds", clearTemporaryKeybinds)
 end
 
 function Keybinds.nameAction(action)
