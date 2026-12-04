@@ -2,19 +2,20 @@
 
 ## 0. Before starting
 - [x] 0.1 Grill (2026-12-03, `design.md`)
-- [ ] 0.2 Player runs `/wasd restore` on `main` (v1.2 behaviour), answering Yes to the keybinds, on Zoolefa and Deutscheb
+- [x] 0.2 Player runs `/wasd restore` on `main` (v1.2 behaviour), answering Yes to the keybinds, on Zoolefa and Deutscheb
 
 ## 1. Spike (throwaway branch `keybinds-follow-layout-spike`)
-- [ ] 1.1 Temporary keybinds for the 25 keys on the WASDBars layout, cleared off it
-- [ ] 1.2 In game: labels on the cluster and action bar 2 show Q…V, M4/M5 and 1…=, update on layout switch and after `/reload`; the keys fire the right buttons; Shift-C opens the character sheet
-- [ ] 1.3 Key picture, frames version, in its own files
-- [ ] 1.4 Key picture, PNG version (SVG source + exported PNG), in its own files
-- [ ] 1.5 Player compares both and chooses; record the choice and the label finding in `design.md`; delete the spike branch
+- [x] 1.1 Temporary keybinds for the 25 keys on the WASDBars layout, cleared off it
+- [x] 1.2 In game: labels on the cluster and action bar 2 show Q…V, M4/M5 and 1…=, update on layout switch and after `/reload`; the keys fire the right buttons; Shift-C opens the character sheet
+- [x] 1.3 Key picture, frames version, in its own files
+- [x] 1.4 Key picture, PNG version (SVG source + exported PNG), in its own files
+- [x] 1.5 Player compares both and chooses (designed PNG); choice and label finding in `design.md` section 5; PNG and SVG kept on this branch
+- [ ] 1.6 Delete the spike branch
 
 ## 2. Keys follow the layout
 - [ ] 2.1 Test first: the temporary keybind list (24 keys + Shift-C) from the key groups
 - [ ] 2.2 Set and clear the temporary keybinds in the layout follow, through the combat queue
-- [ ] 2.3 Labels: fix them from WASDBars' key list if the spike found them wrong
+- [ ] 2.3 Labels from WASDBars' key list on the cluster and action bar 2 (spike: needed); C's Shift badge on the PNG shouldn't overlap F
 - [ ] 2.4 Remove saving keybinds, `KeybindCopies`, `copyKeybinds`, `findRestoreChanges`, their tests, and `keyCopies`/`keyCopy` saved data
 
 ## 3. Setup and restore
@@ -24,7 +25,7 @@
 - [ ] 3.4 `/wasd help` and setup/offer wording
 
 ## 4. Docs
-- [ ] 4.1 Specs: `key-binding-setup`, `edit-mode-setup` (and `wasd-layout` if 2.3 is needed); update Purpose lines in `openspec/specs/`
+- [ ] 4.1 Specs: `key-binding-setup`, `edit-mode-setup`, `wasd-layout` (hotkey text on the layout); update Purpose lines in `openspec/specs/`
 - [ ] 4.2 README, FAQ, INSTALL; CHANGELOG with how to put v1.2 keys back
 - [ ] 4.3 `openspec validate keybinds-follow-layout`, `make check`
 
