@@ -35,13 +35,13 @@
 
 ## 5. In game
 Keybind and action-button code changed, so all of these:
-- [ ] 5.1 Fresh character (Deutscheb): setup window shows the key picture and the actions losing a key; Set up, reload; Q…V, M4/M5, 1…= fire the right buttons, labels right, Shift-C opens the character sheet
-- [ ] 5.2 Second character not on the WASDBars layout (Zoolefa before setup): its keys are its saved ones (C opens the character sheet, 1 fires action bar 1)
-- [ ] 5.3 Switch layouts in Edit Mode: keys and labels follow both ways, no reload
-- [ ] 5.4 `/reload` and log out/in on the WASDBars layout: keys still set
-- [ ] 5.5 Druid forms: Q…V follow Bear, Cat and Prowl; number row stays on action bar 2
-- [ ] 5.6 Reload during combat on the WASDBars layout: keys apply after combat with one message, nothing blocked
-- [ ] 5.7 `/wasd restore`: one popup, layout back, keys back to the saved ones
-- [ ] 5.8 Game's Key Bindings menu shows the saved keys unchanged throughout
-- [ ] 5.9 No errors in `!BugGrabber.lua`
-- [ ] 5.10 First setup window starts with what WASDBars is; after setup, `/wasd setup` on Deutscheb says everything is set up (no "Put Action Bar 2 on Action Bar 1")
+- [x] 5.1 Fresh character (Deutscheb): setup window shows the key picture and the actions losing a key; Set up, reload; Q…V, M4/M5, 1…= fire the right buttons, labels right, Shift-C opens the character sheet
+- [x] 5.2 Second character not on the WASDBars layout (Zoolefa before setup): its keys are its saved ones (C opens the character sheet, 1 fires action bar 1)
+- [x] 5.3 Switch layouts in Edit Mode: keys and labels follow both ways, no reload
+- [x] 5.4 `/reload` and log out/in on the WASDBars layout: keys still set
+- [x] 5.5 Druid forms: Q…V follow Bear, Cat and Prowl; number row stays on action bar 2
+- [ ] 5.6 Reload during combat on the WASDBars layout: keys apply after combat with one message, nothing blocked. Not tested (player's call): the keys use the same combat queue as the buttons
+- [x] 5.7 `/wasd restore`: one popup (new copy checked on Zoolefa); layout and keys follow the layout switch, checked in 5.3
+- [x] 5.8 Game's Key Bindings menu shows the saved keys unchanged throughout
+- [x] 5.9 No errors in `!BugGrabber.lua`
+- [x] 5.10 First setup window starts with what WASDBars is; after setup, `/wasd setup` on Deutscheb says everything is set up (no "Put Action Bar 2 on Action Bar 1")
