@@ -44,4 +44,5 @@ Keybind and action-button code changed, so all of these:
 - [x] 5.7 `/wasd restore`: one popup (new copy checked on Zoolefa); layout and keys follow the layout switch, checked in 5.3
 - [x] 5.8 Game's Key Bindings menu shows the saved keys unchanged throughout
 - [x] 5.9 No errors in `!BugGrabber.lua`
+- [x] 5.11 Restore clicked while a wolf had Zoolefa in combat: "Can't restore in combat.", nothing changed, no errors
 - [x] 5.10 First setup window starts with what WASDBars is; after setup, `/wasd setup` on Deutscheb says everything is set up (no "Put Action Bar 2 on Action Bar 1")
