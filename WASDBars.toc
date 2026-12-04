@@ -18,7 +18,6 @@ ActionBarCluster/ClusterPositions.lua
 MainBarReplacement/BarDividers.lua
 Keybinds/KeybindGroups.lua
 Keybinds/KeybindPlan.lua
-Keybinds/KeybindCopies.lua
 EditModeLayouts/LayoutList.lua
 EditModeLayouts/WasdLayoutSettings.lua
 Setup/SetupSteps.lua
