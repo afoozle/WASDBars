@@ -5,11 +5,11 @@ ns.SetupWindow = SetupWindow
 -- The window listing every change setup will make, and the "Reload to finish"
 -- window after it. Set up runs the changes; Not now,
 -- the close button and Escape do nothing.
-local WINDOW_WIDTH, PADDING, INDENT = 440, 18, 16
+local WINDOW_WIDTH, PADDING, INDENT = 660, 18, 16
 local GOLD, ORANGE, WHITE = { 1, 0.82, 0 }, { 1, 0.5, 0.25 }, { 1, 1, 1 }
 -- Media/KeyPicture.png, drawn from docs/images/key-picture.svg; shown at half its size
 local KEY_PICTURE_PATH = "Interface\\AddOns\\WASDBars\\Media\\KeyPicture.png"
-local KEY_PICTURE_WIDTH, KEY_PICTURE_HEIGHT = 400, 200
+local KEY_PICTURE_WIDTH, KEY_PICTURE_HEIGHT = 560, 280
 -- the lost keys' table: the key column's width
 local LOST_KEY_COLUMN_WIDTH = 80
 
@@ -131,12 +131,27 @@ local function listFirstSetupChanges(neededLayoutStepTexts)
   return changeTexts
 end
 
--- Two columns: the key, then what it did.
-local function addLostKeyRow(actionLosingItsKey)
-  local keyText = placeText("GameFontNormal", table.concat(actionLosingItsKey.keyLabels, ", "), INDENT, LOST_KEY_COLUMN_WIDTH, GOLD)
-  local actionIndent = INDENT + LOST_KEY_COLUMN_WIDTH + 8
-  local actionText = placeText("GameFontHighlight", actionLosingItsKey.actionName, actionIndent, WINDOW_WIDTH - 2 * PADDING - actionIndent)
-  nextLineY = nextLineY + math.max(keyText:GetStringHeight(), actionText:GetStringHeight()) + 3
+-- One lost hotkey at the next line's height: the key, then what it did.
+-- Returns how tall it is.
+local function placeLostKey(actionLosingItsKey, indent, width)
+  local keyText = placeText("GameFontNormal", table.concat(actionLosingItsKey.keyLabels, ", "), indent, LOST_KEY_COLUMN_WIDTH, GOLD)
+  local actionIndent = indent + LOST_KEY_COLUMN_WIDTH + 8
+  local actionText = placeText("GameFontHighlight", actionLosingItsKey.actionName, actionIndent, width - LOST_KEY_COLUMN_WIDTH - 8)
+  return math.max(keyText:GetStringHeight(), actionText:GetStringHeight())
+end
+
+-- Two side-by-side lists, read down the left one first.
+local function addLostKeyTable(actionsLosingTheirKey)
+  local rowCount = math.ceil(#actionsLosingTheirKey / 2)
+  local columnWidth = (WINDOW_WIDTH - 2 * PADDING - INDENT) / 2
+  for row = 1, rowCount do
+    local height = placeLostKey(actionsLosingTheirKey[row], INDENT, columnWidth - 12)
+    local rightActionLosingItsKey = actionsLosingTheirKey[row + rowCount]
+    if rightActionLosingItsKey then
+      height = math.max(height, placeLostKey(rightActionLosingItsKey, INDENT + columnWidth, columnWidth - 12))
+    end
+    nextLineY = nextLineY + height + 3
+  end
 end
 
 local function addKeyPicture()
@@ -151,9 +166,7 @@ local function addKeybindLines(actionsLosingTheirKey)
   addKeyPicture()
   if #actionsLosingTheirKey > 0 then
     addText("GameFontNormal", "You will lose the following hotkey binds:", 0, 6, ORANGE)
-    for _, actionLosingItsKey in ipairs(actionsLosingTheirKey) do
-      addLostKeyRow(actionLosingItsKey)
-    end
+    addLostKeyTable(actionsLosingTheirKey)
     addText("GameFontDisableSmall", "Give them another key in Key Bindings if you use them.", 0, 8)
   end
 end
