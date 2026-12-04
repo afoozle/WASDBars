@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Getting a character ready for WASDBars and undoing it: one setup window (offered once per character, re-run with `/wasd setup` or Run setup) that creates or switches to the account-wide "WASDBars" Edit Mode layout, sets it up and binds the keys, then asks for a reload; the login reminder; the action bar 1 mouse fix; and `/wasd restore`. Action bar 1's buttons and look follow the WASDBars layout. The addon only ever writes its own WASDBars layout.
+Getting a character ready for WASDBars and undoing it: one setup window (offered once per character, re-run with `/wasd setup` or Run setup) that creates or switches to the account-wide "WASDBars" Edit Mode layout and sets it up, showing the keys that come with it, then asks for a reload; the login reminder; the action bar 1 mouse fix; and `/wasd restore`. Action bar 1's buttons, its look and the keys around WASD follow the WASDBars layout. The addon only ever writes its own WASDBars layout.
 
 ## Requirements
 

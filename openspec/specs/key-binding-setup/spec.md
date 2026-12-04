@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The keybinds that match the WASD cluster and action bar 2: two groups (WASD keys and the number row), set up as the Keys part of the setup window, saved per binding set for `/wasd restore`, and never changed without the player confirming.
+The keys that match the WASD cluster and action bar 2 (the WASD keys, the number row, and Shift-C for the character sheet): temporary keybinds that are set only while a character is on the WASDBars layout and never saved, so the game's own keybinds are never changed. The setup window's Keys part shows them before the player moves onto the layout.
 
 ## Requirements
 

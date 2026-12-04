@@ -13,21 +13,21 @@
 - [ ] 1.6 Delete the spike branch
 
 ## 2. Keys follow the layout
-- [ ] 2.1 Test first: the temporary keybind list (24 keys + Shift-C) from the key groups
-- [ ] 2.2 Set and clear the temporary keybinds in the layout follow, through the combat queue
-- [ ] 2.3 Labels from WASDBars' key list on the cluster and action bar 2 (spike: needed); C's Shift badge on the PNG shouldn't overlap F
-- [ ] 2.4 Remove saving keybinds, `KeybindCopies`, `copyKeybinds`, `findRestoreChanges`, their tests, and `keyCopies`/`keyCopy` saved data
+- [x] 2.1 Test first: the temporary keybind list (24 keys + Shift-C) from the key groups
+- [x] 2.2 Set and clear the temporary keybinds in the layout follow, through the combat queue
+- [x] 2.3 Labels from WASDBars' key list on the cluster and action bar 2 (spike: needed); C's Shift badge on the PNG shouldn't overlap F
+- [x] 2.4 Remove saving keybinds, `KeybindCopies`, `copyKeybinds`, `findRestoreChanges`, their tests, and `keyCopies`/`keyCopy` saved data (the spike's `spike` report in the author's saved settings is left; harmless)
 
 ## 3. Setup and restore
-- [ ] 3.1 Setup window: Keys heading only with the layout steps; key picture (the kept version); actions with no key on the layout
-- [ ] 3.2 First-time offer and `/wasd setup` look only at the layout
-- [ ] 3.3 Restore: drop the keybind popup
-- [ ] 3.4 `/wasd help` and setup/offer wording
+- [x] 3.1 Setup window: Keys heading only with the layout steps; key picture (the kept version); actions with no key on the layout
+- [x] 3.2 First-time offer and `/wasd setup` look only at the layout
+- [x] 3.3 Restore: drop the keybind popup
+- [x] 3.4 `/wasd help` and setup/offer wording
 
 ## 4. Docs
-- [ ] 4.1 Specs: `key-binding-setup`, `edit-mode-setup`, `wasd-layout` (hotkey text on the layout); update Purpose lines in `openspec/specs/`
-- [ ] 4.2 README, FAQ, INSTALL; CHANGELOG with how to put v1.2 keys back
-- [ ] 4.3 `openspec validate keybinds-follow-layout`, `make check`
+- [x] 4.1 Specs: `key-binding-setup`, `edit-mode-setup`, `wasd-layout` (hotkey text on the layout); update Purpose lines in `openspec/specs/`
+- [x] 4.2 README, FAQ, INSTALL; CHANGELOG with how to put v1.2 keys back
+- [x] 4.3 `openspec validate keybinds-follow-layout`, `make check`
 
 ## 5. In game
 Keybind and action-button code changed, so all of these:
