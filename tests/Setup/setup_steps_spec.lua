@@ -24,7 +24,6 @@ describe("SetupSteps", function()
       activeLayoutName = "WASDBars",
       layoutSettings = readSettings(layout),
       isActionBar2On = true,
-      isActionBar2OnActionBar1 = true,
     }
   end
 
@@ -79,10 +78,11 @@ describe("SetupSteps", function()
       assert.same({}, SetupSteps.findNeededLayoutSteps(activeLayoutState(finishedLayout())))
     end)
 
-    it("puts action bar 2 back when it has drifted", function()
+    -- the player may move it in Edit Mode, and action bar 1 can sit a little
+    -- differently on another character
+    it("leaves action bar 2 where it is once the layout exists", function()
       local currentLayoutState = activeLayoutState(finishedLayout())
-      currentLayoutState.isActionBar2OnActionBar1 = false
-      assert.same({ "placeActionBar2OnActionBar1" }, SetupSteps.findNeededLayoutSteps(currentLayoutState))
+      assert.same({}, SetupSteps.findNeededLayoutSteps(currentLayoutState))
     end)
 
     it("leaves a resized action bar 2 alone once the layout exists", function()
@@ -124,8 +124,14 @@ describe("SetupSteps", function()
 
   it("describes each step for the window", function()
     local currentLayoutState = { activeLayoutName = "Modern" }
-    assert.equal("Create a WASDBars layout from 'Modern' and switch to it", SetupSteps.describeLayoutStep("createWasdLayout", currentLayoutState))
-    assert.equal("Move action bar 1's buttons into the WASD shape", SetupSteps.describeLayoutStep("moveActionButtons", currentLayoutState))
-    assert.equal("Turn on Action Bar 2", SetupSteps.describeLayoutStep("turnOnActionBar2", currentLayoutState))
+    assert.equal(
+      "Create a WASDBars layout from 'Modern' and switch your character to it",
+      SetupSteps.describeLayoutStep("createWasdLayout", currentLayoutState)
+    )
+    assert.equal(
+      "Move your main action bar's buttons into the WASD shape and bind your keys to them",
+      SetupSteps.describeLayoutStep("moveActionButtons", currentLayoutState)
+    )
+    assert.equal("Turn on action bar 2", SetupSteps.describeLayoutStep("turnOnActionBar2", currentLayoutState))
   end)
 end)

@@ -3,7 +3,7 @@ local KeybindPlan = {}
 ns.KeybindPlan = KeybindPlan
 
 -- "Action" is what a key does (the game calls it a command).
--- currentActions: { [key] = action } for every bound setup key (Keybinds.lua).
+-- currentActions: { [key] = action } for every setup key with a saved keybind (Keybinds.lua).
 
 -- { group, keybindChanges = { { key, keyLabel, wantedAction, currentAction } } }.
 -- Keys already right are left out; currentAction is nil for an unbound key.
@@ -23,7 +23,8 @@ local function findGroupChanges(group, currentActions)
   return groupChanges
 end
 
--- The groups with keys not yet bound as setup wants, with those keys' changes.
+-- The groups with keys whose saved keybind differs from what they do on the
+-- WASDBars layout, with those keys' changes.
 function KeybindPlan.findGroupsToChange(keybindGroups, currentActions)
   local groupsToChange = {}
   for _, group in ipairs(keybindGroups) do
@@ -44,7 +45,7 @@ local function doesActionKeepAKey(action, keysOfEachAction, keysSetupWillChange)
   return false
 end
 
--- Actions that will have no key at all once every group is changed, with the
+-- Actions with no key at all while on the WASDBars layout, with the
 -- keys that did them, e.g. { { action = "REPLY", keyLabels = { "R" } } }, in
 -- change order. keysOfEachAction: { [action] = every key bound to it now }.
 function KeybindPlan.findActionsLosingTheirKey(groupsToChange, keysOfEachAction)
@@ -70,30 +71,29 @@ function KeybindPlan.findActionsLosingTheirKey(groupsToChange, keysOfEachAction)
   return actionsLosingTheirKey
 end
 
--- What every setup key is bound to now, ready to restore later:
--- { [key] = action | false }.
-function KeybindPlan.copyKeybinds(keybindGroups, currentActions)
-  local keybindCopy = {}
+-- The action bar button an action fires, by frame name, or nil.
+local function findButtonName(action)
+  local buttonNumber = action:match("^ACTIONBUTTON(%d+)$")
+  if buttonNumber then
+    return "ActionButton" .. buttonNumber
+  end
+  buttonNumber = action:match("^MULTIACTIONBAR1BUTTON(%d+)$")
+  return buttonNumber and "MultiBarBottomLeftButton" .. buttonNumber
+end
+
+-- { [button name] = key } for every setup key that fires an action bar button,
+-- for labelling the buttons with the key that fires them.
+function KeybindPlan.mapButtonNamesToKeys(keybindGroups)
+  local keysOfButtonNames = {}
   for _, group in ipairs(keybindGroups) do
     for _, keybind in ipairs(group.keybinds) do
-      keybindCopy[keybind.key] = currentActions[keybind.key] or false
+      local buttonName = findButtonName(keybind.action)
+      if buttonName then
+        keysOfButtonNames[buttonName] = keybind.key
+      end
     end
   end
-  return keybindCopy
-end
-
-local function isKeyBefore(firstChange, secondChange)
-  return firstChange.key < secondChange.key
-end
-
--- The keys to put back, sorted by key: { { key, action } }, action nil to unbind.
-function KeybindPlan.findRestoreChanges(keybindCopy)
-  local restoreChanges = {}
-  for key, action in pairs(keybindCopy) do
-    table.insert(restoreChanges, { key = key, action = action or nil })
-  end
-  table.sort(restoreChanges, isKeyBefore)
-  return restoreChanges
+  return keysOfButtonNames
 end
 
 -- The stance bar button an action fires, or nil.

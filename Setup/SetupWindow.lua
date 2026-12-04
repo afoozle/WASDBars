@@ -5,8 +5,13 @@ ns.SetupWindow = SetupWindow
 -- The window listing every change setup will make, and the "Reload to finish"
 -- window after it. Set up runs the changes; Not now,
 -- the close button and Escape do nothing.
-local WINDOW_WIDTH, PADDING, INDENT = 440, 18, 16
+local WINDOW_WIDTH, PADDING, INDENT = 660, 18, 16
 local GOLD, ORANGE, WHITE = { 1, 0.82, 0 }, { 1, 0.5, 0.25 }, { 1, 1, 1 }
+-- Media/KeyPicture.png, drawn from docs/images/key-picture.svg; shown at half its size
+local KEY_PICTURE_PATH = "Interface\\AddOns\\WASDBars\\Media\\KeyPicture.png"
+local KEY_PICTURE_WIDTH, KEY_PICTURE_HEIGHT = 560, 280
+-- the lost keys' table: the key column's width
+local LOST_KEY_COLUMN_WIDTH = 80
 
 local setupWindow
 -- runs when Set up is clicked
@@ -47,6 +52,9 @@ local function createSetupWindow()
   table.insert(UISpecialFrames, window:GetName())
   window.TitleText:SetText("Set up WASDBars")
   window.fontStrings = {}
+  window.keyPicture = window:CreateTexture(nil, "ARTWORK")
+  window.keyPicture:SetTexture(KEY_PICTURE_PATH)
+  window.keyPicture:SetSize(KEY_PICTURE_WIDTH, KEY_PICTURE_HEIGHT)
   createButton(window, "Set up", runSetUp):SetPoint("BOTTOMRIGHT", window, "BOTTOM", -6, 14)
   createButton(window, "Not now", hideSetupWindow):SetPoint("BOTTOMLEFT", window, "BOTTOM", 6, 14)
   return window
@@ -55,19 +63,26 @@ end
 -- the next line's number and how far down the window it goes, while the window is filled
 local lineCount, nextLineY
 
--- Places a line below the last one, reusing the window's font strings.
-local function addText(fontName, text, indent, spaceAfter, color)
+-- Places text at the next line's height, reusing the window's font strings.
+-- indent: from the window's left padding.
+local function placeText(fontName, text, indent, width, color)
   lineCount = lineCount + 1
   local fontString = setupWindow.fontStrings[lineCount] or setupWindow:CreateFontString(nil, "OVERLAY")
   setupWindow.fontStrings[lineCount] = fontString
   fontString:SetFontObject(fontName)
   fontString:SetJustifyH("LEFT")
-  fontString:SetWidth(WINDOW_WIDTH - 2 * PADDING - indent)
+  fontString:SetWidth(width)
   fontString:ClearAllPoints()
   fontString:SetPoint("TOPLEFT", PADDING + indent, -nextLineY)
   fontString:SetText(text)
   fontString:SetTextColor(unpack(color or WHITE))
   fontString:Show()
+  return fontString
+end
+
+-- Places a line below the last one.
+local function addText(fontName, text, indent, spaceAfter, color)
+  local fontString = placeText(fontName, text, indent, WINDOW_WIDTH - 2 * PADDING - indent, color)
   nextLineY = nextLineY + fontString:GetStringHeight() + spaceAfter
 end
 
@@ -75,50 +90,105 @@ local function addLine(fontName, text, spaceAfter, color)
   addText(fontName, text, INDENT, spaceAfter, color)
 end
 
-local function addHeading(text)
-  addText("GameFontNormalLarge", text, 0, 6, GOLD)
+-- color: GOLD unless given.
+local function addHeading(text, color)
+  addText("GameFontNormalLarge", text, 0, 6, color or GOLD)
 end
 
-local function addLayoutLines(neededLayoutStepTexts)
-  addHeading("Layout")
+-- For a first setup, before the changes: what WASDBars is and what's safe.
+local function addIntroduction()
+  addHeading("Your action bar, shaped like your keyboard.")
+  addText(
+    "GameFontHighlight",
+    "WASDBars moves your main action bar around W, A, S and D, so your main abilities are at your fingertips, in every form or stance.",
+    0,
+    6
+  )
+  addText(
+    "GameFontHighlight",
+    "It all lives in a new Edit Mode layout, and you opt in per character. Its key bindings are temporary, "
+      .. "so you can go back any time you want with /wasd restore.",
+    0,
+    12
+  )
+end
+
+-- changeTexts: one line per change.
+local function addChangeLines(changeTexts)
+  addHeading("What changes")
+  for i, changeText in ipairs(changeTexts) do
+    local spaceAfter = i == #changeTexts and 14 or 4
+    addLine("GameFontHighlight", "- " .. changeText, spaceAfter)
+  end
+end
+
+-- A first setup also binds the character sheet, which isn't a layout step.
+local function listFirstSetupChanges(neededLayoutStepTexts)
+  local changeTexts = {}
   for i, stepText in ipairs(neededLayoutStepTexts) do
-    local spaceAfter = i == #neededLayoutStepTexts and 14 or 4
-    addLine("GameFontHighlight", "- " .. stepText, spaceAfter)
+    changeTexts[i] = stepText
+  end
+  table.insert(changeTexts, "Bind your character sheet to Shift-C")
+  return changeTexts
+end
+
+-- One lost hotkey at the next line's height: the key, then what it did.
+-- Returns how tall it is.
+local function placeLostKey(actionLosingItsKey, indent, width)
+  local keyText = placeText("GameFontNormal", table.concat(actionLosingItsKey.keyLabels, ", "), indent, LOST_KEY_COLUMN_WIDTH, GOLD)
+  local actionIndent = indent + LOST_KEY_COLUMN_WIDTH + 8
+  local actionText = placeText("GameFontHighlight", actionLosingItsKey.actionName, actionIndent, width - LOST_KEY_COLUMN_WIDTH - 8)
+  return math.max(keyText:GetStringHeight(), actionText:GetStringHeight())
+end
+
+-- Two side-by-side lists, read down the left one first.
+local function addLostKeyTable(actionsLosingTheirKey)
+  local rowCount = math.ceil(#actionsLosingTheirKey / 2)
+  local columnWidth = (WINDOW_WIDTH - 2 * PADDING - INDENT) / 2
+  for row = 1, rowCount do
+    local height = placeLostKey(actionsLosingTheirKey[row], INDENT, columnWidth - 12)
+    local rightActionLosingItsKey = actionsLosingTheirKey[row + rowCount]
+    if rightActionLosingItsKey then
+      height = math.max(height, placeLostKey(rightActionLosingItsKey, INDENT + columnWidth, columnWidth - 12))
+    end
+    nextLineY = nextLineY + height + 3
   end
 end
 
-local function describeActionsLosingTheirKey(actionsLosingTheirKey)
-  local descriptions = {}
-  for _, actionLosingItsKey in ipairs(actionsLosingTheirKey) do
-    table.insert(descriptions, actionLosingItsKey.actionName .. " (" .. table.concat(actionLosingItsKey.keyLabels, ", ") .. ")")
-  end
-  return table.concat(descriptions, ", ")
+local function addKeyPicture()
+  setupWindow.keyPicture:ClearAllPoints()
+  setupWindow.keyPicture:SetPoint("TOP", 0, -nextLineY)
+  setupWindow.keyPicture:Show()
+  nextLineY = nextLineY + KEY_PICTURE_HEIGHT + 14
 end
 
-local function addKeybindLines(groupsToChange, actionsLosingTheirKey)
-  addHeading("Keys")
-  for _, groupChanges in ipairs(groupsToChange) do
-    addLine("GameFontNormal", groupChanges.group.heading, 2, GOLD)
-    addLine("GameFontHighlight", groupChanges.group.detail, 8)
-  end
+local function addKeybindLines(actionsLosingTheirKey)
+  addHeading("Your new hotkeys will look like this:")
+  addKeyPicture()
   if #actionsLosingTheirKey > 0 then
-    addLine("GameFontNormal", "These will no longer have a key:", 4, ORANGE)
-    addLine("GameFontHighlight", describeActionsLosingTheirKey(actionsLosingTheirKey), 4)
-    addLine("GameFontDisableSmall", "Rebind them in Key Bindings if you use them.", 8)
+    addHeading("You will lose the following hotkey binds:", ORANGE)
+    addLostKeyTable(actionsLosingTheirKey)
+    nextLineY = nextLineY + 4
+    addText("GameFontDisableSmall", "Give them another key in Key Bindings if you use them.", 0, 8)
   end
 end
 
 -- neededLayoutStepTexts: SetupSteps.describeLayoutStep for each step;
--- groupsToChange and actionsLosingTheirKey: Keybinds.lua. Shown again, it is
--- filled with the new changes.
-function SetupWindow.showSetupChanges(neededLayoutStepTexts, groupsToChange, actionsLosingTheirKey, runSetup)
+-- actionsLosingTheirKey: Keybinds.findActionsLosingTheirKey, or nil to leave
+-- out the Keys heading. Shown again, it is filled with the new changes.
+function SetupWindow.showSetupChanges(neededLayoutStepTexts, actionsLosingTheirKey, runSetup)
   setupWindow = setupWindow or createSetupWindow()
   lineCount, nextLineY = 0, 34
-  if #neededLayoutStepTexts > 0 then
-    addLayoutLines(neededLayoutStepTexts)
+  setupWindow.keyPicture:Hide()
+  -- the keys are listed only for a first setup, which is when the introduction is needed too
+  if actionsLosingTheirKey then
+    addIntroduction()
+    addChangeLines(listFirstSetupChanges(neededLayoutStepTexts))
+  elseif #neededLayoutStepTexts > 0 then
+    addChangeLines(neededLayoutStepTexts)
   end
-  if #groupsToChange > 0 then
-    addKeybindLines(groupsToChange, actionsLosingTheirKey)
+  if actionsLosingTheirKey then
+    addKeybindLines(actionsLosingTheirKey)
   end
   for i = lineCount + 1, #setupWindow.fontStrings do
     setupWindow.fontStrings[i]:Hide()
@@ -138,18 +208,18 @@ end
 -- combat), is only shown out of combat, and has no close button.
 local reloadFrame
 
+-- Drawn like the game's own popups, which have no close button corner.
 local function createReloadFrame()
-  local frame = CreateFrame("Frame", "WASDBarsReloadFrame", UIParent, "BasicFrameTemplateWithInset")
-  frame:SetSize(320, 96)
+  local frame = CreateFrame("Frame", "WASDBarsReloadFrame", UIParent)
+  CreateFrame("Frame", nil, frame, "DialogBorderTemplate")
+  frame:SetSize(320, 84)
   frame:SetPoint("TOP", 0, -135)
   frame:SetFrameStrata("DIALOG")
   frame:SetToplevel(true)
   frame:EnableMouse(true)
   frame:Hide()
-  frame.TitleText:SetText("WASDBars")
-  frame.CloseButton:Hide()
   frame.text = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-  frame.text:SetPoint("TOP", 0, -34)
+  frame.text:SetPoint("TOP", 0, -20)
 
   local reloadButton = CreateFrame("Button", "WASDBarsReloadButton", frame, "SecureActionButtonTemplate, UIPanelButtonTemplate")
   reloadButton:SetSize(160, 24)
@@ -163,7 +233,7 @@ end
 
 local function showReloadFrame(whatWasDone)
   reloadFrame = reloadFrame or createReloadFrame()
-  reloadFrame.text:SetText(whatWasDone .. ". Reload the UI to finish.")
+  reloadFrame.text:SetText("WASDBars: " .. whatWasDone .. ". Reload the UI to finish.")
   reloadFrame:Show()
 end
 

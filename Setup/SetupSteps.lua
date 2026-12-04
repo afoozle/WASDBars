@@ -5,20 +5,19 @@ ns.SetupSteps = SetupSteps
 
 -- Which layout steps setup still needs. currentLayoutState (Setup.lua):
 -- { wasdLayout = "active" | "inactive" | "missing", activeLayoutName,
--- layoutSettings (of the layout setup will change), isActionBar2On,
--- isActionBar2OnActionBar1 }. A value the game couldn't tell is nil and never
--- needs a step.
+-- layoutSettings (of the layout setup will change), isActionBar2On }. A value
+-- the game couldn't tell is nil and never needs a step.
 
 local LAYOUT_STEP_TEXTS = {
-  switchToWasdLayout = "Switch to your WASDBars layout",
-  moveActionButtons = "Move action bar 1's buttons into the WASD shape",
-  replaceActionBar1 = "Replace action bar 1 with action bar 2",
+  switchToWasdLayout = "Switch your character to the WASDBars layout",
+  moveActionButtons = "Move your main action bar's buttons into the WASD shape and bind your keys to them",
+  replaceActionBar1 = "Put action bar 2 where action bar 1 was and bind your number row to it",
   positionClusterAndChatWindow = "Put the WASD keys bottom left and move the chat window up",
-  setUpActionBar1 = "Action Bar 1: 12 icons, always show buttons, hide bar art and scrolling",
-  matchActionBar2ToActionBar1 = "Action Bar 2: same size and shape as Action Bar 1, 12 icons",
-  placeActionBar2OnActionBar1 = "Put Action Bar 2 on Action Bar 1",
+  setUpActionBar1 = "Action bar 1: 12 icons, always show buttons, hide bar art and scrolling",
+  matchActionBar2ToActionBar1 = "Action bar 2: same size and shape as action bar 1, 12 icons",
+  placeActionBar2OnActionBar1 = "Put action bar 2 on action bar 1",
   hideGryphons = "Hide the gryphons",
-  turnOnActionBar2 = "Turn on Action Bar 2",
+  turnOnActionBar2 = "Turn on action bar 2",
 }
 
 local function isActionBar1Wrong(currentLayoutState)
@@ -28,10 +27,6 @@ end
 -- Only on a new layout: later the player may resize action bar 2.
 local function isActionBar2ShapeWrong(currentLayoutState)
   return currentLayoutState.wasdLayout == "missing" and not WasdLayoutSettings.doesActionBar2MatchActionBar1(currentLayoutState.layoutSettings)
-end
-
-local function isActionBar2AwayFromActionBar1(currentLayoutState)
-  return currentLayoutState.wasdLayout == "missing" or currentLayoutState.isActionBar2OnActionBar1 == false
 end
 
 local function areGryphonsShowing(currentLayoutState)
@@ -63,7 +58,9 @@ function SetupSteps.findNeededLayoutSteps(currentLayoutState)
   if isActionBar2ShapeWrong(currentLayoutState) then
     table.insert(neededLayoutSteps, "matchActionBar2ToActionBar1")
   end
-  if isActionBar2AwayFromActionBar1(currentLayoutState) then
+  -- only on a new layout: later the player may move it, and action bar 1 can
+  -- sit a little differently on another character
+  if wasdLayout == "missing" then
     table.insert(neededLayoutSteps, "placeActionBar2OnActionBar1")
   end
   if areGryphonsShowing(currentLayoutState) then
@@ -97,7 +94,7 @@ end
 -- The setup window's line for a step.
 function SetupSteps.describeLayoutStep(stepName, currentLayoutState)
   if stepName == "createWasdLayout" then
-    return "Create a WASDBars layout from '" .. currentLayoutState.activeLayoutName .. "' and switch to it"
+    return "Create a WASDBars layout from '" .. currentLayoutState.activeLayoutName .. "' and switch your character to it"
   end
   return LAYOUT_STEP_TEXTS[stepName]
 end

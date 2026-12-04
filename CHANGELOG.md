@@ -2,6 +2,19 @@
 
 All notable changes to WASDBars. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- The keys around WASD, the number row and the mouse side buttons follow the WASDBars layout: they fire the cluster and action bar 2 only on characters using that layout, and every other character keeps its own keys. WASDBars never changes your saved keybinds any more.
+- Setup shows a picture of the keys you'll have, and what's left without a key.
+- `/wasd restore` no longer asks about keybinds; switching layout puts your keys back.
+
+### Added
+- Shift-C opens the character sheet on the WASDBars layout, since C is in the cluster.
+
+### Coming from 1.2
+Setup in 1.2 saved the keys into your keybinds. To put your old keys back, before updating type `/wasd restore` on a character you set up and answer Yes to the keybinds. Already updated? Rebind them in Key Bindings, or use its Reset to Default.
+
 ## [1.2.1] - 2026-11-29
 
 Now on CurseForge as a full release.

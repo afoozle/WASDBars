@@ -1,7 +1,7 @@
 # Project Context
 
 ## Purpose
-WASDBars is a small World of Warcraft: Forever addon that rearranges the game's own action bar 1 buttons (the bar that changes with form) into the physical shape of the keys around WASD (Q, E, R, T, F, G, Z, X, C, V plus two mouse side buttons), instead of the default straight bar. The game's buttons keep all their normal behaviour; the addon only arranges, sizes and decorates them. It also helps set up the matching keybinds.
+WASDBars is a small World of Warcraft: Forever addon that rearranges the game's own action bar 1 buttons (the bar that changes with form) into the physical shape of the keys around WASD (Q, E, R, T, F, G, Z, X, C, V plus two mouse side buttons), instead of the default straight bar. The game's buttons keep all their normal behaviour; the addon only arranges, sizes and decorates them. While it's in that shape, the keys around WASD fire it, as temporary keybinds that leave the game's own keybinds alone.
 
 **It's a personal tool first:** built for the author's feral druid (bear tank / cat), who plays with WASD movement. Other classes must not break, but other players' setups don't drive the design. Publishing it for other players is an optional final step, not a goal.
 
@@ -37,7 +37,8 @@ Each change builds on the ones before it. Grill the change's spec at the start o
 | 14 | `restructure-into-features` ✅ done 2026-11-28, archived | none (behaviour unchanged) | Feature folders; decisions in pure logic files tested without the game, thin game files; plain verb-first names |
 | 15 | `simplify-after-restructure` ✅ done 2026-11-28, archived | changes to `addon-foundation`, `display-positioning`, `edit-mode-setup`, `key-binding-setup`, `options-panel`, `wasd-layout`; retires `performance-recording` | Dead and overengineered code removed (about 1,770 executable lines, from 2,512 after the restructure), `/wasd perf` and `/wasd setup status` removed, complexity limit of 10; 13-15 built on one branch and released together as v1.2.0 |
 | 16 | `add-curseforge-publishing` ✅ done 2026-11-29, archived | `curseforge-publishing` | Every tag uploads to CurseForge (beta for `-beta` tags), with the two libraries as required dependencies; the README is the listing. Beta v1.2.1-beta.1, then v1.2.1 |
-| 17 | `upstream-layout-copy` | none | Pull request to LibEditModeOverride: `AddLayout` copying a chosen layout, then swap WASDBars' own copy step for it |
+| 17 | `keybinds-follow-layout` | changes to `key-binding-setup`, `edit-mode-setup`, `wasd-layout`, `options-panel` | The keys are temporary keybinds that follow the WASDBars layout, so each character chooses them with its layout; Shift-C opens the character sheet; saved keybinds and key copies are gone; the setup window shows a picture of the new keys. v1.3.0 |
+| 18 | `upstream-layout-copy` | none | Pull request to LibEditModeOverride: `AddLayout` copying a chosen layout, then swap WASDBars' own copy step for it |
 
 If the spike fails there is no fallback build: stop and rethink (for example, configure an existing bar addon into this shape and keep only the keybind and decoration parts).
 
@@ -57,7 +58,7 @@ WASDBars/                      repo root = addon folder
   ActionBarCluster/            the WASD key shape, the cluster and its buttons, movement keys, its Edit Mode element
   MainBarReplacement/          action bar 2 in action bar 1's place, with action bar 1's art
   WasdLayoutMode/              moving the buttons and replacing action bar 1 while the WASDBars layout is active
-  Keybinds/                    the setup keys, keybind changes and the key copies for restore
+  Keybinds/                    the keys around WASD as temporary keybinds, their button labels, and what loses a key
   EditModeLayouts/             reading, editing and saving Edit Mode layouts
   Setup/                       the setup window and flow, the first-time offer, restore
   Options/                     the options page
@@ -85,10 +86,10 @@ WASDBars/                      repo root = addon folder
 ### Architecture Patterns
 - The addon **arranges the game's own action buttons**; it never creates action buttons, and never manages spells or macros. Everything an action button does (feedback, form following, drag and drop) is the game's
 - The addon only adds to the game's functions with `hooksecurefunc`; it never replaces them
-- The addon changes keybinds only through setup and restore, only after the player confirms, and only the keys listed in the keybind layout below
+- The addon never changes saved keybinds. While a character is on the WASDBars layout it sets the keys listed in the keybind layout below as temporary keybinds (never saved), and clears them on any other layout
 - The addon only ever writes its own account-wide "WASDBars" Edit Mode layout, and only after the player confirms setup (`add-layout-setup`); it never changes another layout. The cluster is its own Edit Mode element through LibEditMode
 - Being on the WASDBars layout is the player's consent: action bar 1's buttons are in the cluster only while it is active, and back on action bar 1 on any other layout. The same goes for the mouse fix (on the WASDBars layout, action bar 1's empty frame and its Edit Mode selection stop catching the mouse, because action bar 2 sits on top of it) and for replacing action bar 1 with action bar 2 (action bar 1 see-through, action bar 1's art drawn on action bar 2)
-- `/wasd restore` switches a character back to its layout from before setup (so the buttons go back to action bar 1) and, if the player says yes, the keys
+- `/wasd restore` switches a character back to its layout from before setup, so the buttons go back to action bar 1 and the keys to its own keybinds
 - Anything that moves, sizes or reparents the action buttons or the cluster, or changes keybinds, goes through the combat queue: run now if out of combat, otherwise run on `PLAYER_REGEN_ENABLED` with a single "will apply after combat" message. Exception: setup and restore refuse in combat instead
 
 ### Versioning
@@ -130,15 +131,16 @@ Releases are built from `v*` tags by GitHub Actions with the BigWigs packager (`
   | Q, E, R, T, F, G, Z, X, C, V | `ACTIONBUTTON1`–`10` | Action bar 1 (changes with form) |
   | Mouse front side button (usually `BUTTON5`) | `ACTIONBUTTON11` | Action bar 1 |
   | Mouse back side button (usually `BUTTON4`) | `ACTIONBUTTON12` | Action bar 1 |
-  | W, A, S, D | movement | – |
+  | Shift-C | `TOGGLECHARACTER0` | Character sheet (C goes to the cluster) |
+| W, A, S, D | movement | – |
 
 - The number row is shown by the game's own action bar 2. WASDBars never draws it; setup turns it on and places it exactly on action bar 1 in the WASDBars layout.
-- Keybind labels on the buttons are the game's own text, restyled larger and centred, with mouse buttons shortened ("Mouse Button 5" → M5).
+- On the WASDBars layout the cluster's and action bar 2's labels are written by WASDBars (the game labels buttons with saved keys only), and the cluster's are restyled larger and centred, with mouse buttons shortened ("Mouse Button 5" → M5).
 - Addons can't write files directly. The only way data leaves the game is SavedVariables, which the game writes to the `WTF` folder on `/reload`, logout or exit.
 
 ## Important Constraints
-- **Combat lockdown:** the game's action buttons (and the frame holding them) cannot be moved, resized, reparented or shown/hidden by addon code in combat, and `SetBinding` cannot be called in combat. Touching them carelessly can make the game block actions ("Interface action blocked").
-- Never change a keybind without the player confirming; always show what will be replaced.
+- **Combat lockdown:** the game's action buttons (and the frame holding them) cannot be moved, resized, reparented or shown/hidden by addon code in combat, and keybinds (including temporary ones, `SetOverrideBinding`) cannot be changed in combat. Touching them carelessly can make the game block actions ("Interface action blocked").
+- Never change saved keybinds. Setup shows what the keys do on the WASDBars layout and what loses its key there before the player confirms.
 - Fail quietly: no chat spam, no errors with Lua error reporting off.
 
 ## External Dependencies

@@ -23,7 +23,7 @@ describe("KeybindGroups", function()
     keybindGroups = load_addon_file("Keybinds/KeybindGroups.lua").KeybindGroups
   end)
 
-  it("never uses a key twice across both groups", function()
+  it("never uses a key twice across the groups", function()
     local seen = {}
     for _, group in ipairs(keybindGroups) do
       for _, keybind in ipairs(group.keybinds) do
@@ -41,5 +41,11 @@ describe("KeybindGroups", function()
   it("binds 1-0, - and = to action bar 2's buttons 1-12", function()
     assert.equal("number row", keybindGroups[2].name)
     assert.same(numbered("MULTIACTIONBAR1BUTTON", 12), listField(keybindGroups[2], "action"))
+  end)
+
+  -- C goes to action bar 1's ninth button
+  it("binds Shift-C to the character sheet", function()
+    assert.equal("character sheet", keybindGroups[3].name)
+    assert.same({ { key = "SHIFT-C", action = "TOGGLECHARACTER0", keyLabel = "Shift-C" } }, keybindGroups[3].keybinds)
   end)
 end)

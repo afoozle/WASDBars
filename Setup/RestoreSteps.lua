@@ -25,12 +25,19 @@ end
 function RestoreSteps.describeRestore(layoutToRestore, isSavedLayoutMissing, restorePoint)
   local restoreLines = {}
   if isSavedLayoutMissing then
-    table.insert(restoreLines, "Switch to " .. layoutToRestore .. " ('" .. restorePoint.layout .. "' no longer exists)")
+    table.insert(
+      restoreLines,
+      "Your '"
+        .. restorePoint.layout
+        .. "' layout is gone, so you'll go to "
+        .. layoutToRestore
+        .. ", with your main action bar and your own key bindings back."
+    )
   else
-    table.insert(restoreLines, "Switch back to '" .. layoutToRestore .. "'")
+    table.insert(restoreLines, "You'll go back to your '" .. layoutToRestore .. "' layout, with your main action bar and your own key bindings back.")
   end
   if not restorePoint.bar2 then
-    table.insert(restoreLines, "Turn Action Bar 2 off")
+    table.insert(restoreLines, "Action bar 2 goes back to being off, as it was before setup.")
   end
   return restoreLines
 end

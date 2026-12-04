@@ -73,7 +73,7 @@ A clone also holds development files (`openspec/`, `tests/`, `.agents/` and so o
 
 ## 4. Check it in game
 1. Start the game (or `/reload` if it's running) and open **AddOns** on the character select screen: **WASDBars**, **Lib: EditMode** and **LibEditModeOverride** are listed and ticked. If WASDBars shows "Dependency missing", step 2 isn't done.
-2. Log in: WASDBars offers to set up. Nothing changes until you agree: one window lists every change first (a WASDBars Edit Mode layout, action bar 1's buttons in the WASD shape, action bar 2 in action bar 1's place, and the keybinds). Click **Set up**, then **Reload to finish**. If you choose Not now, a one-line reminder shows at each login; type `/wasd setup` any time.
+2. Log in: WASDBars offers to set up. Nothing changes until you agree: one window lists every change first (a WASDBars Edit Mode layout, action bar 1's buttons in the WASD shape, action bar 2 in action bar 1's place, and a picture of the keys you'll have on that layout). Click **Set up**, then **Reload to finish**. If you choose Not now, a one-line reminder shows at each login; type `/wasd setup` any time.
 3. After the reload, action bar 1's buttons sit in a cluster shaped like the keys around WASD.
 4. `/wasd` lists the commands; `/wasd options` opens its options; on the WASDBars layout, move and scale the cluster in the game's Edit Mode (select "WASDBars").
 
@@ -86,4 +86,4 @@ A clone also holds development files (`openspec/`, `tests/`, `.agents/` and so o
 To tell which one it is: a git clone has a `.git` folder inside `WASDBars`.
 
 ## Uninstalling
-First type `/wasd restore` in game on each character you set up: it switches you back to your old Edit Mode layout and offers to put your keybinds back. Then delete `AddOns\WASDBars`, and the WASDBars layout in Edit Mode if you like. Its settings are in `_forever_\WTF\Account\<ACCOUNT>\SavedVariables\WASDBars.lua` (delete that too for a clean slate).
+First type `/wasd restore` in game on each character you set up: it switches you back to your old Edit Mode layout, which puts your own keys back too. Then delete `AddOns\WASDBars`, and the WASDBars layout in Edit Mode if you like. Its settings are in `_forever_\WTF\Account\<ACCOUNT>\SavedVariables\WASDBars.lua` (delete that too for a clean slate).

@@ -24,11 +24,12 @@ local function loadSavedSettings(addonName)
     return
   end
   WASDBarsDB = SavedSettings.fillMissingSettings(WASDBarsDB)
-  SavedSettings.moveV110KeybindCopyToAccount(WASDBarsDB)
+  SavedSettings.removeKeybindCopies(WASDBarsDB)
   ns.db = WASDBarsDB
 end
 
 local function buildAddon()
+  ns.Keybinds.labelButtonsWithTheirKeys()
   ns.ActionBarCluster.buildActionBarCluster()
   ns.MovementKeys.drawMovementKeys()
   ns.ClusterEditModeElement.addClusterToEditMode()

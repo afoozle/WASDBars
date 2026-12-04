@@ -1,13 +1,10 @@
 local ADDON, ns = ...
 
--- The only keybinds the addon ever changes, in the order the setup window
--- lists them. `name` is used in chat; `heading` and `detail` describe the step
--- in the setup window; `keyLabel` replaces the game's key name in messages.
+-- The only keybinds the addon ever sets, as temporary keybinds while on the
+-- WASDBars layout. `keyLabel` replaces the game's key name in the setup window.
 ns.KeybindGroups = {
   {
     name = "WASD keys",
-    heading = "Action bar 1 on the keys around WASD",
-    detail = "Q E R T F G Z X C V and both mouse side buttons fire the WASD cluster's buttons.",
     keybinds = {
       { key = "Q", action = "ACTIONBUTTON1" },
       { key = "E", action = "ACTIONBUTTON2" },
@@ -25,9 +22,11 @@ ns.KeybindGroups = {
   },
   {
     name = "number row",
-    heading = "Action bar 2 on the number row",
-    detail = "1-9, 0, - and = fire action bar 2's buttons 1-12.",
     keybinds = {},
+  },
+  {
+    name = "character sheet",
+    keybinds = { { key = "SHIFT-C", action = "TOGGLECHARACTER0", keyLabel = "Shift-C" } },
   },
 }
 

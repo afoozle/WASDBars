@@ -41,7 +41,7 @@ describe("KeybindPlan", function()
       return KeybindPlan.findGroupsToChange({ wasdGroup }, currentActions)[1]
     end
 
-    it("lists every key with its current and wanted action on a fresh setup", function()
+    it("lists every key with its saved and WASDBars action on a new player's keys", function()
       local groupChanges = findWasdChanges({ Q = "STRAFELEFT", E = "STRAFERIGHT", BUTTON5 = "SHAPESHIFTBUTTON1" })
       assert.same({
         { key = "Q", wantedAction = "ACTIONBUTTON1", currentAction = "STRAFELEFT" },
@@ -64,7 +64,7 @@ describe("KeybindPlan", function()
       assert.is_nil(findWasdChanges({}).keybindChanges[1].currentAction)
     end)
 
-    it("leaves out groups already set up", function()
+    it("leaves out groups whose saved keys already match", function()
       local groupsToChange = KeybindPlan.findGroupsToChange(
         { wasdGroup, numberGroup },
         { Q = "ACTIONBUTTON1", E = "ACTIONBUTTON2", BUTTON5 = "ACTIONBUTTON11" }
@@ -86,7 +86,7 @@ describe("KeybindPlan", function()
       assert.same({}, findActionsLosingTheirKey({ wasdGroup }, { Q = "TURNLEFT", A = "TURNLEFT" }))
     end)
 
-    it("leaves out actions setup binds to another key", function()
+    it("leaves out actions the WASDBars layout puts on another key", function()
       assert.same({}, findActionsLosingTheirKey({ wasdGroup }, { Q = "ACTIONBUTTON2" }))
     end)
 
@@ -108,28 +108,17 @@ describe("KeybindPlan", function()
     end)
   end)
 
-  describe("copying and restoring", function()
-    it("copies what each key is bound to, false when unbound", function()
+  describe("mapButtonNamesToKeys", function()
+    it("names the action bar button each key fires", function()
       assert.same(
-        { Q = "STRAFELEFT", E = false, BUTTON5 = false, ["1"] = "ACTIONBUTTON1", ["2"] = false },
-        KeybindPlan.copyKeybinds({ wasdGroup, numberGroup }, { Q = "STRAFELEFT", ["1"] = "ACTIONBUTTON1" })
+        { ActionButton1 = "Q", ActionButton2 = "E", ActionButton11 = "BUTTON5", MultiBarBottomLeftButton1 = "1", MultiBarBottomLeftButton2 = "2" },
+        KeybindPlan.mapButtonNamesToKeys({ wasdGroup, numberGroup })
       )
     end)
 
-    it("lists the keys to put back, sorted, unbound ones with no action", function()
-      assert.same(
-        { { key = "1", action = "ACTIONBUTTON1" }, { key = "Q", action = "STRAFELEFT" }, { key = "T" } },
-        KeybindPlan.findRestoreChanges({ Q = "STRAFELEFT", T = false, ["1"] = "ACTIONBUTTON1" })
-      )
-    end)
-
-    it("puts back exactly the copy taken before setup", function()
-      local keybindCopy = KeybindPlan.copyKeybinds({ wasdGroup }, { Q = "STRAFELEFT", E = "JUMP" })
-      assert.same({
-        { key = "BUTTON5" },
-        { key = "E", action = "JUMP" },
-        { key = "Q", action = "STRAFELEFT" },
-      }, KeybindPlan.findRestoreChanges(keybindCopy))
+    it("leaves out keys that fire no action bar button", function()
+      local characterSheetGroup = { name = "character sheet", keybinds = { { key = "SHIFT-C", action = "TOGGLECHARACTER0" } } }
+      assert.same({}, KeybindPlan.mapButtonNamesToKeys({ characterSheetGroup }))
     end)
   end)
 
