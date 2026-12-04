@@ -90,13 +90,14 @@ local function addLine(fontName, text, spaceAfter, color)
   addText(fontName, text, INDENT, spaceAfter, color)
 end
 
-local function addHeading(text)
-  addText("GameFontNormalLarge", text, 0, 6, GOLD)
+-- color: GOLD unless given.
+local function addHeading(text, color)
+  addText("GameFontNormalLarge", text, 0, 6, color or GOLD)
 end
 
 -- For a first setup, before the changes: what WASDBars is and what's safe.
 local function addIntroduction()
-  addText("GameFontNormalLarge", "Your action bar, shaped like your keyboard.", 0, 6, GOLD)
+  addHeading("Your action bar, shaped like your keyboard.")
   addText(
     "GameFontHighlight",
     "WASDBars moves your main action bar around W, A, S and D, so your main abilities are at your fingertips, in every form or stance.",
@@ -158,15 +159,16 @@ local function addKeyPicture()
   setupWindow.keyPicture:ClearAllPoints()
   setupWindow.keyPicture:SetPoint("TOP", 0, -nextLineY)
   setupWindow.keyPicture:Show()
-  nextLineY = nextLineY + KEY_PICTURE_HEIGHT + 8
+  nextLineY = nextLineY + KEY_PICTURE_HEIGHT + 14
 end
 
 local function addKeybindLines(actionsLosingTheirKey)
   addHeading("Your new hotkeys will look like this:")
   addKeyPicture()
   if #actionsLosingTheirKey > 0 then
-    addText("GameFontNormal", "You will lose the following hotkey binds:", 0, 6, ORANGE)
+    addHeading("You will lose the following hotkey binds:", ORANGE)
     addLostKeyTable(actionsLosingTheirKey)
+    nextLineY = nextLineY + 4
     addText("GameFontDisableSmall", "Give them another key in Key Bindings if you use them.", 0, 8)
   end
 end
