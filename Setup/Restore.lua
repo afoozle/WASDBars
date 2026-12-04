@@ -29,9 +29,9 @@ local function restoreLayout(_, restoreChoice)
 end
 
 StaticPopupDialogs[RESTORE_POPUP] = {
-  text = "Restore WASDBars changes?\n\n%s",
-  button1 = "Restore",
-  button2 = "Cancel",
+  text = "Undo WASDBars on this character?\n\n%s\n\nYour other characters keep WASDBars, and /wasd setup brings it back any time.",
+  button1 = "Undo",
+  button2 = "Keep WASDBars",
   OnAccept = restoreLayout,
   timeout = 0,
   whileDead = true,
@@ -51,5 +51,5 @@ function Restore.askToRestore()
   local layoutToRestore, isSavedLayoutMissing =
     RestoreSteps.findLayoutToRestore(ns.EditModeLayouts.loadAllLayouts(), restorePoint, Enum.EditModeLayoutType.Preset)
   local restoreLines = RestoreSteps.describeRestore(layoutToRestore, isSavedLayoutMissing, restorePoint)
-  StaticPopup_Show(RESTORE_POPUP, table.concat(restoreLines, "\n"), nil, { layout = layoutToRestore, bar2 = restorePoint.bar2 })
+  StaticPopup_Show(RESTORE_POPUP, table.concat(restoreLines, "\n\n"), nil, { layout = layoutToRestore, bar2 = restorePoint.bar2 })
 end

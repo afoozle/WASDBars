@@ -34,10 +34,13 @@ describe("RestoreSteps", function()
   end)
 
   it("says where it switches and whether action bar 2 goes off", function()
-    assert.same({ "Switch back to 'UI'" }, RestoreSteps.describeRestore("UI", false, { layout = "UI", bar2 = true }))
     assert.same(
-      { "Switch to Modern ('Raid' no longer exists)", "Turn Action Bar 2 off" },
-      RestoreSteps.describeRestore("Modern", true, { layout = "Raid", bar2 = false })
+      { "You'll go back to your 'UI' layout, with your main action bar and your own key bindings back." },
+      RestoreSteps.describeRestore("UI", false, { layout = "UI", bar2 = true })
     )
+    assert.same({
+      "Your 'Raid' layout is gone, so you'll go to Modern, with your main action bar and your own key bindings back.",
+      "Action bar 2 goes back to being off, as it was before setup.",
+    }, RestoreSteps.describeRestore("Modern", true, { layout = "Raid", bar2 = false }))
   end)
 end)
