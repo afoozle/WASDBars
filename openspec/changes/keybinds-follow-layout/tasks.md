@@ -24,6 +24,10 @@
 - [x] 3.3 Restore: drop the keybind popup
 - [x] 3.4 `/wasd help` and setup/offer wording
 
+## 3a. Found in game
+- [x] 3a.1 Setup window introduces WASDBars on a first setup
+- [x] 3a.2 Action bar 2 is placed only when setup makes the layout; no later position check
+
 ## 4. Docs
 - [x] 4.1 Specs: `key-binding-setup`, `edit-mode-setup`, `wasd-layout` (hotkey text on the layout); update Purpose lines in `openspec/specs/`
 - [x] 4.2 README, FAQ, INSTALL; CHANGELOG with how to put v1.2 keys back
@@ -40,3 +44,4 @@ Keybind and action-button code changed, so all of these:
 - [ ] 5.7 `/wasd restore`: one popup, layout back, keys back to the saved ones
 - [ ] 5.8 Game's Key Bindings menu shows the saved keys unchanged throughout
 - [ ] 5.9 No errors in `!BugGrabber.lua`
+- [ ] 5.10 First setup window starts with what WASDBars is; after setup, `/wasd setup` on Deutscheb says everything is set up (no "Put Action Bar 2 on Action Bar 1")
