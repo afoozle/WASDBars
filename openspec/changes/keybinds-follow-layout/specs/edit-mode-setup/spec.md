@@ -38,7 +38,7 @@ Setup SHALL show one window listing, under a Layout heading, the layout actions 
 - **THEN** chat says setup can't be done in combat, and nothing changes
 
 ### Requirement: First-time offer for the layout
-At login, if the character hasn't been offered setup and isn't on "WASDBars", the addon SHALL offer setup once for that character, saying that it moves action bar 1's buttons into the WASD shape and sets up the keys around WASD on a WASDBars Edit Mode layout. Set up SHALL open the setup window; Not now SHALL change nothing. Switching to another layout later SHALL NOT bring the offer back.
+At login, if the character hasn't been offered setup and its layout isn't set up, the addon SHALL offer setup once for that character, saying that it moves action bar 1's buttons into the WASD shape and sets up the keys around WASD on a WASDBars Edit Mode layout. Set up SHALL open the setup window; Not now SHALL change nothing. Switching to another layout later SHALL NOT bring the offer back.
 
 #### Scenario: Second character
 - **WHEN** a character not on "WASDBars" logs in for the first time, after another character has set up
@@ -49,7 +49,7 @@ At login, if the character hasn't been offered setup and isn't on "WASDBars", th
 - **THEN** that character isn't offered setup again, and its action bar 1 and keys are unchanged
 
 #### Scenario: Everything set up
-- **WHEN** a character is on "WASDBars"
+- **WHEN** a character is on "WASDBars" and its layout is set up
 - **THEN** no offer is shown
 
 ### Requirement: Restore the layout

@@ -14,10 +14,10 @@ Have you ever pressed **F** in a boss fight, only to realise that **F** was Assi
 
 **Well, wish no more!** Introducing... **WASD Bars!**
 
-WASD Bars takes your main action bar and puts them in the shape of the keys around your movement keys. Then it binds all your keys around them so you can drag and drop your skills however you like. It's almost as if somebody looked at a keyboard!
+WASD Bars takes your main action bar and puts them in the shape of the keys around your movement keys. Then it sets the keys around them to match, on the characters you choose, so you can drag and drop your skills however you like. It's almost as if somebody looked at a keyboard!
 
 - **No more forgetting buttons!** Your ability is where your finger already is.
-- **No more rebinding around your movement keys!** Setup binds the keys around WASD for you, in one click, after showing you exactly what it'll change.
+- **No more rebinding around your movement keys!** The keys around WASD fire the cluster whenever you're on the WASDBars layout, and go back to your own keybinds when you're not. Your saved keybinds are never touched.
 - **No more squinting at tiny corner text!** Every button shows its key in big, bold letters. Even from the couch. Not big enough? Make it massive in Edit Mode
 
 Built for a feral druid who got tired of forgetting what each form had its keys bound to. Works for every class, particularly great for classes with stances or forms. Batteries not included. Keyboard sold separately.
@@ -30,7 +30,7 @@ Built for a feral druid who got tired of forgetting what each form had its keys 
 
 - **The WASD cluster:** action bar 1's twelve buttons move into the shape of Q, E, R, T, F, G, Z, X, C, V and the two mouse side buttons, with W, A, S and D drawn between them as arrow keys.
 - **Your buttons:** they are the game's own buttons, so they still change with your form or stance, show cooldowns and range, and you can change them by just dragging and dropping.
-- **Action bar 2 takes action bar 1's place:** it sits exactly where action bar 1 was and gets action bar 1's border and button frames as well as key bindings 1–0, - and =.
+- **Action bar 2 takes action bar 1's place:** it sits exactly where action bar 1 was and gets action bar 1's border and button frames, with the number row 1–0, - and = firing it.
 - **Move and scale it in Edit Mode:** select WASDBars like any other bar, drag it, or change its scale.
 - **Large key labels:** each button shows its key in big text at the bottom, or the game's own small corner text if you prefer.
 
@@ -40,16 +40,17 @@ On first login WASDBars offers to set up, or type `/wasd setup`. A window will t
 
 - It creates its own **WASDBars** Edit Mode layout, copied from the one you're using. Your other layouts are never changed so you can revert back anytime you want
 - It moves action bar 1's buttons into the cluster, puts action bar 2 in action bar 1's place, hides the gryphons and moves the chat window up to make room.
+- It shows a picture of the keys you'll have: Q to V and your mouse side buttons on the cluster, the number row on action bar 2, and Shift-C for your character sheet (C is in the cluster now). It also lists anything that's left without a key.
 
-The buttons are in the cluster only while the WASDBars layout is active. Switch to another layout and they're back on action bar 1.
+The buttons and the keys are WASDBars' only while the WASDBars layout is active. Switch to another layout and they're back on action bar 1 and your own keybinds, so each character picks for itself.
 
 ## Undoing it
 
-Type `/wasd restore` or head on into the addon options and click the shiny red button. You're switched back to your old layout, action bar 1's buttons go back, and you're asked whether to put your keybinds back too. Then delete the WASDBars layout in Edit Mode if you like.
+Type `/wasd restore` or head on into the addon options and click the shiny red button. You're switched back to your old layout, and action bar 1's buttons and your own keybinds come back with it. Then delete the WASDBars layout in Edit Mode if you like.
 
 ## Commands
 
-- `/wasd setup`: set up the layout and keybinds
+- `/wasd setup`: set up the layout and its keys
 - `/wasd restore`: undo setup on this character
 - `/wasd options`: open the options
 - `/wasd help`: list the commands
@@ -75,7 +76,11 @@ You can have a GitHub issue. Write a nice one please. Or better yet, fire up cla
 
 **Will it break my other characters?**
 
-No. A character's bars only move once you've run setup on that character. And a copy of your keybinds is made that you can restore if you don't like it
+No. A character's bars and keys only change while it's on the WASDBars layout, and only once you've run setup on it. Your saved keybinds are never touched.
+
+**Can I have it on my druid but not my alt?**
+
+Yes. The layout is picked per character, and the keys come with it. Set up the druid, leave the alt on its own layout.
 
 **Does it change my spells or macros?**
 
@@ -87,11 +92,15 @@ Because the keys need somewhere to live, and your chat window was standing in th
 
 **Where did Attack Target go? It used to be on T.**
 
-T is in the cluster now. Setup warned you, in orange, in a list. Attack Target is in Key Bindings, waiting for you to find it a new home.
+T is in the cluster on the WASDBars layout. Setup warned you, in orange, in a list. Attack Target is in Key Bindings, waiting for you to give it a key that isn't in the cluster.
 
 **What about C for my character sheet?**
 
-Yep I overwrote that one too, pick a new bind or just click the button using your mouse. The world is your oyster.
+C is in the cluster, so Shift-C opens your character sheet on the WASDBars layout. Other layouts still have plain C.
+
+**I rebound Q in Key Bindings and nothing happened?**
+
+On the WASDBars layout the cluster's keys belong to the cluster. Your new bind is saved and works on every other layout. Any key outside the cluster works everywhere.
 
 **Can I make it bigger?**
 

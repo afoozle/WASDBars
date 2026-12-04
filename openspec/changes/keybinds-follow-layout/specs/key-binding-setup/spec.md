@@ -50,7 +50,7 @@ The addon SHALL NOT change or save the game's keybinds. Keys the player binds in
 - **THEN** both H and Q fire it
 
 ### Requirement: Keys in the setup window
-When the setup window sets up the layout, it SHALL show a Keys heading with a picture of the new keys and every action that would have no key while on "WASDBars", with the keys that do it now. Setup SHALL NOT pick up, place or swap anything on the action bars.
+When setup will move the character onto "WASDBars" (creating or switching to it), the setup window SHALL show a Keys heading with a picture of the new keys and every action that would have no key while on "WASDBars", with the keys that do it now. Setup SHALL NOT pick up, place or swap anything on the action bars.
 
 #### Scenario: Showing what gets replaced
 - **WHEN** R is bound to Chat Reply, no other key is, and the player opens the setup window
@@ -61,5 +61,5 @@ When the setup window sets up the layout, it SHALL show a Keys heading with a pi
 - **THEN** Turn Left isn't listed
 
 #### Scenario: Already on the layout
-- **WHEN** the character is on "WASDBars"
+- **WHEN** the character is on "WASDBars" and only a layout setting needs fixing
 - **THEN** the setup window has no Keys heading
