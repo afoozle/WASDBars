@@ -168,18 +168,18 @@ end
 -- combat), is only shown out of combat, and has no close button.
 local reloadFrame
 
+-- Drawn like the game's own popups, which have no close button corner.
 local function createReloadFrame()
-  local frame = CreateFrame("Frame", "WASDBarsReloadFrame", UIParent, "BasicFrameTemplateWithInset")
-  frame:SetSize(320, 96)
+  local frame = CreateFrame("Frame", "WASDBarsReloadFrame", UIParent)
+  CreateFrame("Frame", nil, frame, "DialogBorderTemplate")
+  frame:SetSize(320, 84)
   frame:SetPoint("TOP", 0, -135)
   frame:SetFrameStrata("DIALOG")
   frame:SetToplevel(true)
   frame:EnableMouse(true)
   frame:Hide()
-  frame.TitleText:SetText("WASDBars")
-  frame.CloseButton:Hide()
   frame.text = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-  frame.text:SetPoint("TOP", 0, -34)
+  frame.text:SetPoint("TOP", 0, -20)
 
   local reloadButton = CreateFrame("Button", "WASDBarsReloadButton", frame, "SecureActionButtonTemplate, UIPanelButtonTemplate")
   reloadButton:SetSize(160, 24)
@@ -193,7 +193,7 @@ end
 
 local function showReloadFrame(whatWasDone)
   reloadFrame = reloadFrame or createReloadFrame()
-  reloadFrame.text:SetText(whatWasDone .. ". Reload the UI to finish.")
+  reloadFrame.text:SetText("WASDBars: " .. whatWasDone .. ". Reload the UI to finish.")
   reloadFrame:Show()
 end
 
