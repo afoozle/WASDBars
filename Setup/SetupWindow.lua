@@ -10,6 +10,8 @@ local GOLD, ORANGE, WHITE = { 1, 0.82, 0 }, { 1, 0.5, 0.25 }, { 1, 1, 1 }
 -- Media/KeyPicture.png, drawn from docs/images/key-picture.svg; shown at half its size
 local KEY_PICTURE_PATH = "Interface\\AddOns\\WASDBars\\Media\\KeyPicture.png"
 local KEY_PICTURE_WIDTH, KEY_PICTURE_HEIGHT = 400, 200
+-- the lost keys' table: the key column's width
+local LOST_KEY_COLUMN_WIDTH = 80
 
 local setupWindow
 -- runs when Set up is clicked
@@ -61,19 +63,26 @@ end
 -- the next line's number and how far down the window it goes, while the window is filled
 local lineCount, nextLineY
 
--- Places a line below the last one, reusing the window's font strings.
-local function addText(fontName, text, indent, spaceAfter, color)
+-- Places text at the next line's height, reusing the window's font strings.
+-- indent: from the window's left padding.
+local function placeText(fontName, text, indent, width, color)
   lineCount = lineCount + 1
   local fontString = setupWindow.fontStrings[lineCount] or setupWindow:CreateFontString(nil, "OVERLAY")
   setupWindow.fontStrings[lineCount] = fontString
   fontString:SetFontObject(fontName)
   fontString:SetJustifyH("LEFT")
-  fontString:SetWidth(WINDOW_WIDTH - 2 * PADDING - indent)
+  fontString:SetWidth(width)
   fontString:ClearAllPoints()
   fontString:SetPoint("TOPLEFT", PADDING + indent, -nextLineY)
   fontString:SetText(text)
   fontString:SetTextColor(unpack(color or WHITE))
   fontString:Show()
+  return fontString
+end
+
+-- Places a line below the last one.
+local function addText(fontName, text, indent, spaceAfter, color)
+  local fontString = placeText(fontName, text, indent, WINDOW_WIDTH - 2 * PADDING - indent, color)
   nextLineY = nextLineY + fontString:GetStringHeight() + spaceAfter
 end
 
@@ -85,34 +94,49 @@ local function addHeading(text)
   addText("GameFontNormalLarge", text, 0, 6, GOLD)
 end
 
--- For a first setup, before the steps: what WASDBars is and what's safe.
+-- For a first setup, before the changes: what WASDBars is and what's safe.
 local function addIntroduction()
+  addText("GameFontNormalLarge", "Your action bar, shaped like your keyboard.", 0, 6, GOLD)
   addText(
     "GameFontHighlight",
-    "WASDBars puts action bar 1 in the shape of the keys around WASD, so every ability sits on "
-      .. "the key that uses it, in every form. It does this on its own Edit Mode layout, only on "
-      .. "characters you set up. Your other layouts and your saved keybinds aren't changed, and "
-      .. "/wasd restore undoes it.",
+    "WASDBars moves your main action bar around W, A, S and D, so your main abilities are at your fingertips, in every form or stance.",
     0,
-    10
+    6
   )
-  addText("GameFontNormal", "Set up will:", 0, 8, GOLD)
+  addText(
+    "GameFontHighlight",
+    "It all lives in a new Edit Mode layout, and you opt in per character. Its key bindings are temporary, "
+      .. "so you can go back any time you want with /wasd restore.",
+    0,
+    12
+  )
 end
 
-local function addLayoutLines(neededLayoutStepTexts)
-  addHeading("Layout")
+-- changeTexts: one line per change.
+local function addChangeLines(changeTexts)
+  addHeading("What changes")
+  for i, changeText in ipairs(changeTexts) do
+    local spaceAfter = i == #changeTexts and 14 or 4
+    addLine("GameFontHighlight", "- " .. changeText, spaceAfter)
+  end
+end
+
+-- A first setup also binds the character sheet, which isn't a layout step.
+local function listFirstSetupChanges(neededLayoutStepTexts)
+  local changeTexts = {}
   for i, stepText in ipairs(neededLayoutStepTexts) do
-    local spaceAfter = i == #neededLayoutStepTexts and 14 or 4
-    addLine("GameFontHighlight", "- " .. stepText, spaceAfter)
+    changeTexts[i] = stepText
   end
+  table.insert(changeTexts, "Bind your character sheet to Shift-C")
+  return changeTexts
 end
 
-local function describeActionsLosingTheirKey(actionsLosingTheirKey)
-  local descriptions = {}
-  for _, actionLosingItsKey in ipairs(actionsLosingTheirKey) do
-    table.insert(descriptions, actionLosingItsKey.actionName .. " (" .. table.concat(actionLosingItsKey.keyLabels, ", ") .. ")")
-  end
-  return table.concat(descriptions, ", ")
+-- Two columns: the key, then what it did.
+local function addLostKeyRow(actionLosingItsKey)
+  local keyText = placeText("GameFontNormal", table.concat(actionLosingItsKey.keyLabels, ", "), INDENT, LOST_KEY_COLUMN_WIDTH, GOLD)
+  local actionIndent = INDENT + LOST_KEY_COLUMN_WIDTH + 8
+  local actionText = placeText("GameFontHighlight", actionLosingItsKey.actionName, actionIndent, WINDOW_WIDTH - 2 * PADDING - actionIndent)
+  nextLineY = nextLineY + math.max(keyText:GetStringHeight(), actionText:GetStringHeight()) + 3
 end
 
 local function addKeyPicture()
@@ -123,13 +147,14 @@ local function addKeyPicture()
 end
 
 local function addKeybindLines(actionsLosingTheirKey)
-  addHeading("Keys")
-  addLine("GameFontHighlight", "While you're on the WASDBars layout:", 4)
+  addHeading("Your new hotkeys will look like this:")
   addKeyPicture()
   if #actionsLosingTheirKey > 0 then
-    addLine("GameFontNormal", "These have no key on the WASDBars layout:", 4, ORANGE)
-    addLine("GameFontHighlight", describeActionsLosingTheirKey(actionsLosingTheirKey), 4)
-    addLine("GameFontDisableSmall", "Rebind them in Key Bindings if you use them.", 8)
+    addText("GameFontNormal", "You will lose the following hotkey binds:", 0, 6, ORANGE)
+    for _, actionLosingItsKey in ipairs(actionsLosingTheirKey) do
+      addLostKeyRow(actionLosingItsKey)
+    end
+    addText("GameFontDisableSmall", "Give them another key in Key Bindings if you use them.", 0, 8)
   end
 end
 
@@ -143,9 +168,9 @@ function SetupWindow.showSetupChanges(neededLayoutStepTexts, actionsLosingTheirK
   -- the keys are listed only for a first setup, which is when the introduction is needed too
   if actionsLosingTheirKey then
     addIntroduction()
-  end
-  if #neededLayoutStepTexts > 0 then
-    addLayoutLines(neededLayoutStepTexts)
+    addChangeLines(listFirstSetupChanges(neededLayoutStepTexts))
+  elseif #neededLayoutStepTexts > 0 then
+    addChangeLines(neededLayoutStepTexts)
   end
   if actionsLosingTheirKey then
     addKeybindLines(actionsLosingTheirKey)

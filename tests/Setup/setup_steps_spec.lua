@@ -124,8 +124,14 @@ describe("SetupSteps", function()
 
   it("describes each step for the window", function()
     local currentLayoutState = { activeLayoutName = "Modern" }
-    assert.equal("Create a WASDBars layout from 'Modern' and switch to it", SetupSteps.describeLayoutStep("createWasdLayout", currentLayoutState))
-    assert.equal("Move action bar 1's buttons into the WASD shape", SetupSteps.describeLayoutStep("moveActionButtons", currentLayoutState))
-    assert.equal("Turn on Action Bar 2", SetupSteps.describeLayoutStep("turnOnActionBar2", currentLayoutState))
+    assert.equal(
+      "Create a WASDBars layout from 'Modern' and switch your character to it",
+      SetupSteps.describeLayoutStep("createWasdLayout", currentLayoutState)
+    )
+    assert.equal(
+      "Move your main action bar's buttons into the WASD shape and bind your keys to them",
+      SetupSteps.describeLayoutStep("moveActionButtons", currentLayoutState)
+    )
+    assert.equal("Turn on action bar 2", SetupSteps.describeLayoutStep("turnOnActionBar2", currentLayoutState))
   end)
 end)

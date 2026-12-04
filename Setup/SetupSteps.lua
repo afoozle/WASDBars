@@ -9,15 +9,15 @@ ns.SetupSteps = SetupSteps
 -- the game couldn't tell is nil and never needs a step.
 
 local LAYOUT_STEP_TEXTS = {
-  switchToWasdLayout = "Switch to your WASDBars layout",
-  moveActionButtons = "Move action bar 1's buttons into the WASD shape",
-  replaceActionBar1 = "Replace action bar 1 with action bar 2",
+  switchToWasdLayout = "Switch your character to the WASDBars layout",
+  moveActionButtons = "Move your main action bar's buttons into the WASD shape and bind your keys to them",
+  replaceActionBar1 = "Put action bar 2 where action bar 1 was and bind your number row to it",
   positionClusterAndChatWindow = "Put the WASD keys bottom left and move the chat window up",
-  setUpActionBar1 = "Action Bar 1: 12 icons, always show buttons, hide bar art and scrolling",
-  matchActionBar2ToActionBar1 = "Action Bar 2: same size and shape as Action Bar 1, 12 icons",
-  placeActionBar2OnActionBar1 = "Put Action Bar 2 on Action Bar 1",
+  setUpActionBar1 = "Action bar 1: 12 icons, always show buttons, hide bar art and scrolling",
+  matchActionBar2ToActionBar1 = "Action bar 2: same size and shape as action bar 1, 12 icons",
+  placeActionBar2OnActionBar1 = "Put action bar 2 on action bar 1",
   hideGryphons = "Hide the gryphons",
-  turnOnActionBar2 = "Turn on Action Bar 2",
+  turnOnActionBar2 = "Turn on action bar 2",
 }
 
 local function isActionBar1Wrong(currentLayoutState)
@@ -94,7 +94,7 @@ end
 -- The setup window's line for a step.
 function SetupSteps.describeLayoutStep(stepName, currentLayoutState)
   if stepName == "createWasdLayout" then
-    return "Create a WASDBars layout from '" .. currentLayoutState.activeLayoutName .. "' and switch to it"
+    return "Create a WASDBars layout from '" .. currentLayoutState.activeLayoutName .. "' and switch your character to it"
   end
   return LAYOUT_STEP_TEXTS[stepName]
 end

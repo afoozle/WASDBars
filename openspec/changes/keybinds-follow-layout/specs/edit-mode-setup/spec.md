@@ -34,11 +34,12 @@ When setup creates "WASDBars" it SHALL put Action Bar 2 exactly on Action Bar 1 
 - **THEN** setup doesn't list or do "Put Action Bar 2 on Action Bar 1"
 
 ### Requirement: Setup window
-Setup SHALL show one window listing, under a Layout heading, the layout actions still needed and, with them, the Keys heading (`key-binding-setup`). Set up SHALL apply all of them; Not now, the close button and Escape SHALL change nothing. Headings with nothing to do SHALL be left out. Setup SHALL change nothing while Edit Mode is open or in combat.
+Setup SHALL show one window listing, under a "What changes" heading, the layout actions still needed and, with them, the new hotkeys (`key-binding-setup`). Set up SHALL apply all of them; Not now, the close button and Escape SHALL change nothing. Headings with nothing to do SHALL be left out. Setup SHALL change nothing while Edit Mode is open or in combat.
 
 #### Scenario: First setup
 - **WHEN** a character not on "WASDBars" opens the window
-- **THEN** it starts by saying what WASDBars does and that other layouts and saved keybinds aren't changed, before the Layout heading
+- **THEN** it starts by saying what WASDBars does, that it lives in its own layout chosen per character, and that its key bindings are temporary, before "What changes"
+- **AND** "What changes" ends with "Bind your character sheet to Shift-C"
 
 #### Scenario: Back out
 - **WHEN** the player reads the window and clicks Not now
@@ -46,7 +47,7 @@ Setup SHALL show one window listing, under a Layout heading, the layout actions 
 
 #### Scenario: Buttons listed
 - **WHEN** a character not on "WASDBars" opens the window
-- **THEN** the Layout heading lists "Move action bar 1's buttons into the WASD shape" followed by "Replace action bar 1 with action bar 2", and Set up does both
+- **THEN** "What changes" lists "Move your main action bar's buttons into the WASD shape and bind your keys to them" followed by "Put action bar 2 where action bar 1 was and bind your number row to it", and Set up does both
 
 #### Scenario: Edit Mode open
 - **WHEN** Edit Mode is open and the player runs `/wasd setup`
