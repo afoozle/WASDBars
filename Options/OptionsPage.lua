@@ -68,16 +68,10 @@ function OptionsPage.addOptionsPage()
 
   optionsLayout:AddInitializer(CreateSettingsListSectionHeaderInitializer("Setup"))
   optionsLayout:AddInitializer(
-    CreateSettingsButtonInitializer("Set up", "Run setup", ns.Setup.openSetupWindow, "Set up the WASDBars layout and keybinds. Shows every change first.", true)
+    CreateSettingsButtonInitializer("Set up", "Run setup", ns.Setup.openSetupWindow, "Set up the WASDBars layout and its keys. Shows every change first.", true)
   )
   optionsLayout:AddInitializer(
-    CreateSettingsButtonInitializer(
-      "Undo setup",
-      "Restore",
-      ns.Restore.askToRestore,
-      "Switch back to your previous layout, and optionally your keybinds.",
-      true
-    )
+    CreateSettingsButtonInitializer("Undo setup", "Restore", ns.Restore.askToRestore, "Switch back to your previous layout and your own keys.", true)
   )
 
   Settings.RegisterAddOnCategory(optionsCategory)

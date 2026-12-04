@@ -13,10 +13,10 @@ local clusterFrame
 local actionButtonKeys = {}
 local areActionButtonsInCluster = false
 
--- The game's own hotkey text, made larger and moved to bottom centre, with
--- mouse buttons shortened to M4/M5. The game still sets the text, its range
--- colour and whether it shows; this runs again after it does. With the
--- "Large hotkey text" option off, the game's own style is put back.
+-- The hotkey text, made larger and moved to bottom centre, with mouse buttons
+-- shortened to M4/M5. The game sets its range colour; its text is the key that
+-- fires the button (Keybinds/Keybinds.lua, hooked first). This runs again after
+-- each update. With the "Large hotkey text" option off, the game's own style is put back.
 local LARGE_HOTKEY_SIZE = 18
 local gameHotkeyStyles = {}
 

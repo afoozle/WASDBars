@@ -15,5 +15,5 @@ Players like choosing the WASDBars layout per character, but setup saves the 24 
 
 ## Impact
 - `Keybinds/` (most of it rewritten or removed), `WasdLayoutMode/WasdLayoutMode.lua`, `Setup/` (window, setup, restore, offer), `Core/SavedSettings.lua`, `Core/SlashCommands.lua` help text, possibly `ActionBarCluster/HotkeyText.lua` and action bar 2's labels (spike decides), `WASDBars.toc`, tests
-- Specs `key-binding-setup`, `edit-mode-setup`; `README.md`, `INSTALL.md`, `CHANGELOG.md`, `openspec/project.md`
+- Specs `key-binding-setup`, `edit-mode-setup`, `wasd-layout`, `options-panel`; `README.md`, `INSTALL.md`, `CHANGELOG.md`, `openspec/project.md`
 - Released as v1.3.0

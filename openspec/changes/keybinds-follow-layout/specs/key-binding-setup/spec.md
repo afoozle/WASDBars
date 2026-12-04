@@ -7,6 +7,13 @@ The addon SHALL define two binding groups: "WASD keys" (Q, E, R, T, F, G, Z, X, 
 - **WHEN** both groups are applied
 - **THEN** no key is bound by both, and every listed command has exactly one of the listed keys
 
+### Requirement: Spells are never moved
+Setup and the temporary keybinds SHALL NOT pick up, place or swap anything on the action bars.
+
+#### Scenario: Spells stay in their slots
+- **WHEN** the player sets up and the keys follow the WASDBars layout
+- **THEN** every action slot holds what it held before
+
 ## REMOVED Requirements
 
 ### Requirement: Keybinds in the setup window
@@ -50,7 +57,7 @@ The addon SHALL NOT change or save the game's keybinds. Keys the player binds in
 - **THEN** both H and Q fire it
 
 ### Requirement: Keys in the setup window
-When setup will move the character onto "WASDBars" (creating or switching to it), the setup window SHALL show a Keys heading with a picture of the new keys and every action that would have no key while on "WASDBars", with the keys that do it now. Setup SHALL NOT pick up, place or swap anything on the action bars.
+When setup will move the character onto "WASDBars" (creating or switching to it), the setup window SHALL show a Keys heading with a picture of the new keys and every action that would have no key while on "WASDBars", with the keys that do it now.
 
 #### Scenario: Showing what gets replaced
 - **WHEN** R is bound to Chat Reply, no other key is, and the player opens the setup window

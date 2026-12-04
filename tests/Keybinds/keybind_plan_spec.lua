@@ -41,7 +41,7 @@ describe("KeybindPlan", function()
       return KeybindPlan.findGroupsToChange({ wasdGroup }, currentActions)[1]
     end
 
-    it("lists every key with its current and wanted action on a fresh setup", function()
+    it("lists every key with its saved and WASDBars action on a new player's keys", function()
       local groupChanges = findWasdChanges({ Q = "STRAFELEFT", E = "STRAFERIGHT", BUTTON5 = "SHAPESHIFTBUTTON1" })
       assert.same({
         { key = "Q", wantedAction = "ACTIONBUTTON1", currentAction = "STRAFELEFT" },
@@ -64,7 +64,7 @@ describe("KeybindPlan", function()
       assert.is_nil(findWasdChanges({}).keybindChanges[1].currentAction)
     end)
 
-    it("leaves out groups already set up", function()
+    it("leaves out groups whose saved keys already match", function()
       local groupsToChange = KeybindPlan.findGroupsToChange(
         { wasdGroup, numberGroup },
         { Q = "ACTIONBUTTON1", E = "ACTIONBUTTON2", BUTTON5 = "ACTIONBUTTON11" }
@@ -86,7 +86,7 @@ describe("KeybindPlan", function()
       assert.same({}, findActionsLosingTheirKey({ wasdGroup }, { Q = "TURNLEFT", A = "TURNLEFT" }))
     end)
 
-    it("leaves out actions setup binds to another key", function()
+    it("leaves out actions the WASDBars layout puts on another key", function()
       assert.same({}, findActionsLosingTheirKey({ wasdGroup }, { Q = "ACTIONBUTTON2" }))
     end)
 

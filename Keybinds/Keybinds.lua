@@ -27,7 +27,7 @@ local function readCurrentActions()
   return currentActions
 end
 
--- { [action] = every key bound to it now }, for the actions setup would take a key from.
+-- { [action] = every key saved for it }, for the actions whose key the WASDBars layout takes.
 local function readKeysOfEachAction(groupsToChange)
   local keysOfEachAction = {}
   for _, groupChanges in ipairs(groupsToChange) do
