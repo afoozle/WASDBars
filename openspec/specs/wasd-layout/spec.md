@@ -41,7 +41,7 @@ W, A, S and D SHALL be shown as small, non-clickable keys drawn with the game's 
 - **THEN** W shows an up arrow, A left, S down and D right, and clicking them does nothing
 
 ### Requirement: Game behaviour kept
-Moved buttons SHALL keep everything the game's action buttons do: icons, cooldowns, usable/rage/range colours, queued and active highlights, item counts, tooltips, the game's own keybind labels, keybinds, following shapeshift forms in and out of combat, and drag and drop out of combat. The addon SHALL NOT replace any of the game's functions. It MAY restyle the game's own hotkey text on the cluster buttons (larger, outlined, at the bottom centre, mouse buttons shortened to M4/M5), but the game SHALL still set its text, colour and visibility.
+Moved buttons SHALL keep everything the game's action buttons do: icons, cooldowns, usable/rage/range colours, queued and active highlights, item counts, tooltips, keybinds, following shapeshift forms in and out of combat, and drag and drop out of combat. The addon SHALL NOT replace any of the game's functions. Hotkey text follows "Hotkey text on the WASDBars layout".
 
 #### Scenario: Form change in combat
 - **WHEN** the player shifts from caster to Bear Form in combat
@@ -99,3 +99,10 @@ While the "WASDBars" layout is active, the layout SHALL stay in place through fo
 #### Scenario: Edit Mode changes
 - **WHEN** the player edits the "WASDBars" layout in Edit Mode
 - **THEN** the buttons stay in the cluster
+
+### Requirement: Hotkey text on the WASDBars layout
+On "WASDBars" the hotkey text of the cluster's and action bar 2's buttons SHALL be the key that fires them (`key-binding-setup`), and the game SHALL still set its colour. The cluster's text MAY be restyled: larger, outlined, at the bottom centre, mouse buttons shortened to M4/M5.
+
+#### Scenario: Labels after a form change
+- **WHEN** the player shifts into Cat Form on "WASDBars"
+- **THEN** the cluster's labels still read Q…V, M5 and M4

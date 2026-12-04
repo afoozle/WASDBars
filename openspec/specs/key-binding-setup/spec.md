@@ -7,62 +7,60 @@ The keys that match the WASD cluster and action bar 2 (the WASD keys, the number
 ## Requirements
 
 ### Requirement: Binding groups
-The addon SHALL define two binding groups: "WASD keys" (Q, E, R, T, F, G, Z, X, C, V to Action Buttons 1–10, front mouse side button to Action Button 11, back to Action Button 12) and "Number row" (1–9, 0, - and = to action bar 2 buttons 1–12). These SHALL be the only keybinds the addon ever changes.
+The addon SHALL define two binding groups: "WASD keys" (Q, E, R, T, F, G, Z, X, C, V to Action Buttons 1–10, front mouse side button to Action Button 11, back to Action Button 12) and "Number row" (1–9, 0, - and = to action bar 2 buttons 1–12), plus Shift-C to the character sheet. These SHALL be the only keybinds the addon ever sets.
 
 #### Scenario: Groups don't overlap
 - **WHEN** both groups are applied
 - **THEN** no key is bound by both, and every listed command has exactly one of the listed keys
 
 ### Requirement: Spells are never moved
-The keybind setup SHALL NOT pick up, place or swap anything on the action bars.
+Setup and the temporary keybinds SHALL NOT pick up, place or swap anything on the action bars.
 
 #### Scenario: Spells stay in their slots
-- **WHEN** the player confirms the WASD keys
+- **WHEN** the player sets up and the keys follow the WASDBars layout
 - **THEN** every action slot holds what it held before
 
-### Requirement: Keybinds in the setup window
-The setup window's Keys heading SHALL describe each binding group still to be set up and list every action that would be left with no key at all, with the keys that did it. Keybinds SHALL change only when the player clicks Set up, and SHALL be saved to the binding set the character already uses (account-wide or character-specific).
+### Requirement: Keybinds follow the WASDBars layout
+While a character's active layout is "WASDBars", the addon SHALL set the binding groups' keys and Shift-C as temporary keybinds that are never saved, and SHALL clear them on any other layout. Setting and clearing SHALL go through the combat queue. There SHALL be no setting to turn them off.
 
-#### Scenario: Confirm
-- **WHEN** the player types `/wasd setup` and clicks Set up
-- **THEN** Q, E, R, T, F, G, Z, X, C, V and both mouse side buttons use action bar 1, and 1–0, - and = use action bar 2
-- **AND** they still do after `/reload` and after logging out and back in
+#### Scenario: Character on the layout
+- **WHEN** a character on "WASDBars" logs in
+- **THEN** Q, E, R, T, F, G, Z, X, C, V and both mouse side buttons use action bar 1, 1–0, - and = use action bar 2, and Shift-C opens the character sheet
 
-#### Scenario: Not now
-- **WHEN** the player clicks Not now, the close button, or presses Escape
-- **THEN** no keybinds change
+#### Scenario: Character on another layout
+- **WHEN** a character on any other layout logs in, on the same account
+- **THEN** every key does what the character's saved keybinds say
+
+#### Scenario: Switching layout
+- **WHEN** the player switches between "WASDBars" and another layout in Edit Mode
+- **THEN** the keys follow straight away, with no reload
+
+#### Scenario: Labels
+- **WHEN** a character is on "WASDBars"
+- **THEN** the cluster's and action bar 2's buttons show the keys that fire them (Q…V, M4/M5, 1…=)
+
+### Requirement: Saved keybinds are never changed
+The addon SHALL NOT change or save the game's keybinds. Keys the player binds in the game's Key Bindings menu SHALL be saved as usual.
+
+#### Scenario: Key Bindings menu
+- **WHEN** a character on "WASDBars" opens the game's Key Bindings menu
+- **THEN** it shows the character's saved keybinds, unchanged by WASDBars
+
+#### Scenario: Other keys
+- **WHEN** the player binds H to Action Button 1 while on "WASDBars"
+- **THEN** both H and Q fire it
+
+### Requirement: Keys in the setup window
+When setup will move the character onto "WASDBars" (creating or switching to it), the setup window SHALL show a picture of the new hotkeys and a table of every action that would have no key while on "WASDBars": the key that does it now, then the action.
 
 #### Scenario: Showing what gets replaced
 - **WHEN** R is bound to Chat Reply, no other key is, and the player opens the setup window
-- **THEN** the window lists "Chat Reply (R)" under the actions that will no longer have a key
+- **THEN** the lost hotkeys table has a row with R and Chat Reply
 
 #### Scenario: Not warning about actions still bound
 - **WHEN** Q is bound to Turn Left and A is too
-- **THEN** Turn Left isn't listed as losing its key
+- **THEN** Turn Left isn't listed
 
-#### Scenario: Keys already set up
-- **WHEN** every key in both groups is already correct
-- **THEN** the setup window has no Keys heading
-
-#### Scenario: Replacing another addon's or the game's bind
-- **WHEN** 1 is bound to a shapeshift form and the player confirms
-- **THEN** 1 fires action bar 2's first button and the form bind is gone
-
-#### Scenario: Window already open
-- **WHEN** the setup window is open and the player types `/wasd setup`
-- **THEN** no second window opens; the open one is filled again with the changes still needed
-
-### Requirement: Key copy for restore
-The first time setup changes any of the 24 keys, the addon SHALL save what each of the 24 keys was bound to before (or that it was unbound), so `/wasd restore` can put them back. Characters on the account's keybinds SHALL share one copy; a character on its own (character-specific) keybinds SHALL have its own. A later setup SHALL NOT replace a copy while it exists; a restore that puts the keys back SHALL clear only the copy it used.
-
-#### Scenario: Second character
-- **WHEN** a second character on the same account-wide keybinds runs setup and its keys are already set up
-- **THEN** the saved copy still holds the keys from before the first setup
-
-#### Scenario: Character keybinds
-- **WHEN** one character on the account's keybinds and another on its own keybinds have both set up, and the second restores its keybinds
-- **THEN** the second character's keys go back to what they were before its own setup, and the account copy is kept
-
-#### Scenario: Unbound key
-- **WHEN** T was unbound before setup and the player restores the keybinds
-- **THEN** T is unbound again
+#### Scenario: Already on the layout
+- **WHEN** the character is on "WASDBars" and only a layout setting needs fixing
+- **THEN** the setup window shows no hotkeys picture or table

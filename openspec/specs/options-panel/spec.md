@@ -51,8 +51,8 @@ The page's Setup section SHALL have a Run setup button that does what `/wasd set
 
 #### Scenario: Run setup from the page
 - **WHEN** the player clicks Run setup and then Set up in the window
-- **THEN** the layout and keys are set up exactly as with `/wasd setup`
+- **THEN** the layout is set up, with its keys, exactly as with `/wasd setup`
 
 #### Scenario: Restore from the page
 - **WHEN** the player clicks Restore
-- **THEN** the same restore popups appear as with `/wasd restore`
+- **THEN** the same restore popup appears as with `/wasd restore`
