@@ -85,6 +85,20 @@ local function addHeading(text)
   addText("GameFontNormalLarge", text, 0, 6, GOLD)
 end
 
+-- For a first setup, before the steps: what WASDBars is and what's safe.
+local function addIntroduction()
+  addText(
+    "GameFontHighlight",
+    "WASDBars puts action bar 1 in the shape of the keys around WASD, so every ability sits on "
+      .. "the key that uses it, in every form. It does this on its own Edit Mode layout, only on "
+      .. "characters you set up. Your other layouts and your saved keybinds aren't changed, and "
+      .. "/wasd restore undoes it.",
+    0,
+    10
+  )
+  addText("GameFontNormal", "Set up will:", 0, 8, GOLD)
+end
+
 local function addLayoutLines(neededLayoutStepTexts)
   addHeading("Layout")
   for i, stepText in ipairs(neededLayoutStepTexts) do
@@ -126,6 +140,10 @@ function SetupWindow.showSetupChanges(neededLayoutStepTexts, actionsLosingTheirK
   setupWindow = setupWindow or createSetupWindow()
   lineCount, nextLineY = 0, 34
   setupWindow.keyPicture:Hide()
+  -- the keys are listed only for a first setup, which is when the introduction is needed too
+  if actionsLosingTheirKey then
+    addIntroduction()
+  end
   if #neededLayoutStepTexts > 0 then
     addLayoutLines(neededLayoutStepTexts)
   end

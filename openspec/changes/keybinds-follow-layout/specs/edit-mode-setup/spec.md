@@ -21,6 +21,10 @@
 ### Requirement: Setup window
 Setup SHALL show one window listing, under a Layout heading, the layout actions still needed and, with them, the Keys heading (`key-binding-setup`). Set up SHALL apply all of them; Not now, the close button and Escape SHALL change nothing. Headings with nothing to do SHALL be left out. Setup SHALL change nothing while Edit Mode is open or in combat.
 
+#### Scenario: First setup
+- **WHEN** a character not on "WASDBars" opens the window
+- **THEN** it starts by saying what WASDBars does and that other layouts and saved keybinds aren't changed, before the Layout heading
+
 #### Scenario: Back out
 - **WHEN** the player reads the window and clicks Not now
 - **THEN** no layout, setting, keybind or button changes
