@@ -44,14 +44,14 @@ On first login WASDBars offers to set up, or type `/wasd setup`. A window will t
 
 The buttons and the keys are WASDBars' only while the WASDBars layout is active. Switch to another layout and they're back on action bar 1 and your own keybinds, so each character picks for itself.
 
-## Undoing it
+## Restoring your old bars
 
 Type `/wasd restore` or head on into the addon options and click the shiny red button. You're switched back to your old layout, and action bar 1's buttons and your own keybinds come back with it. Then delete the WASDBars layout in Edit Mode if you like.
 
 ## Commands
 
 - `/wasd setup`: set up the layout and its keys
-- `/wasd restore`: undo setup on this character
+- `/wasd restore`: restore this character's old bars
 - `/wasd options`: open the options
 - `/wasd help`: list the commands
 

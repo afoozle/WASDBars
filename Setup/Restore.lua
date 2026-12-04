@@ -29,8 +29,8 @@ local function restoreLayout(_, restoreChoice)
 end
 
 StaticPopupDialogs[RESTORE_POPUP] = {
-  text = "Undo WASDBars on this character?\n\n%s\n\nYour other characters keep WASDBars, and /wasd setup brings it back any time.",
-  button1 = "Undo",
+  text = "Restore this character's old action bars?\n\n%s\n\nYour other characters keep WASDBars, and /wasd setup brings it back any time.",
+  button1 = "Restore",
   button2 = "Keep WASDBars",
   OnAccept = restoreLayout,
   timeout = 0,
