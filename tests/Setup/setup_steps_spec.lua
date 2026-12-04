@@ -24,7 +24,6 @@ describe("SetupSteps", function()
       activeLayoutName = "WASDBars",
       layoutSettings = readSettings(layout),
       isActionBar2On = true,
-      isActionBar2OnActionBar1 = true,
     }
   end
 
@@ -79,10 +78,11 @@ describe("SetupSteps", function()
       assert.same({}, SetupSteps.findNeededLayoutSteps(activeLayoutState(finishedLayout())))
     end)
 
-    it("puts action bar 2 back when it has drifted", function()
+    -- the player may move it in Edit Mode, and action bar 1 can sit a little
+    -- differently on another character
+    it("leaves action bar 2 where it is once the layout exists", function()
       local currentLayoutState = activeLayoutState(finishedLayout())
-      currentLayoutState.isActionBar2OnActionBar1 = false
-      assert.same({ "placeActionBar2OnActionBar1" }, SetupSteps.findNeededLayoutSteps(currentLayoutState))
+      assert.same({}, SetupSteps.findNeededLayoutSteps(currentLayoutState))
     end)
 
     it("leaves a resized action bar 2 alone once the layout exists", function()

@@ -279,15 +279,6 @@ function MainBarReplacement.turnOffActionBar2()
   Settings.SetValue("PROXY_SHOW_ACTIONBAR_2", false)
 end
 
--- Within a pixel of action bar 1's buttons, or nil when either bar isn't laid out.
-function MainBarReplacement.isActionBar2OnActionBar1()
-  local offsetX, offsetY = measureOffsetToActionBar1()
-  if not offsetX then
-    return nil
-  end
-  return math.abs(offsetX) <= 1 and math.abs(offsetY) <= 1
-end
-
 -- The Edit Mode anchor that puts action bar 2's buttons on action bar 1's, or
 -- nil when either bar isn't laid out.
 function MainBarReplacement.findActionBar2AnchorOnActionBar1()

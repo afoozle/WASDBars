@@ -26,7 +26,6 @@ local function readCurrentLayoutState(editModeIds, allLayouts)
   local layoutToChange = activeLayout
   if activeLayout.layoutName == WASD_LAYOUT_NAME then
     currentLayoutState.wasdLayout = "active"
-    currentLayoutState.isActionBar2OnActionBar1 = ns.MainBarReplacement.isActionBar2OnActionBar1()
   elseif wasdLayoutIndex then
     currentLayoutState.wasdLayout = "inactive"
     layoutToChange = allLayouts.layouts[wasdLayoutIndex]

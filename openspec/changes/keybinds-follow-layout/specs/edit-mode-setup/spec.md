@@ -1,5 +1,9 @@
 ## REMOVED Requirements
 
+### Requirement: Layout positions
+**Reason:** Action Bar 2 is placed once, when the layout is made; a later check fought the player's own moves and characters whose action bar 1 sits a little differently.
+**Migration:** "Layout positions on a new layout".
+
 ### Requirement: One setup window
 **Reason:** Keys are no longer a separate step; they come with the layout.
 **Migration:** "Setup window".
@@ -17,6 +21,17 @@
 **Migration:** "Reload to finish".
 
 ## ADDED Requirements
+
+### Requirement: Layout positions on a new layout
+When setup creates "WASDBars" it SHALL put Action Bar 2 exactly on Action Bar 1 (first button on first button), the WASD cluster at the bottom left, and the chat window just above the cluster. Later runs SHALL NOT move Action Bar 2, the cluster or the chat window.
+
+#### Scenario: Player moves the chat
+- **WHEN** the player moves the chat window in "WASDBars" and runs setup again
+- **THEN** the chat window stays where the player put it
+
+#### Scenario: Second character
+- **WHEN** a second character runs setup and switches to the existing "WASDBars"
+- **THEN** setup doesn't list or do "Put Action Bar 2 on Action Bar 1"
 
 ### Requirement: Setup window
 Setup SHALL show one window listing, under a Layout heading, the layout actions still needed and, with them, the Keys heading (`key-binding-setup`). Set up SHALL apply all of them; Not now, the close button and Escape SHALL change nothing. Headings with nothing to do SHALL be left out. Setup SHALL change nothing while Edit Mode is open or in combat.
