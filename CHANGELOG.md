@@ -2,7 +2,7 @@
 
 All notable changes to WASDBars. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.3.0] - 2026-12-04
 
 ### Changed
 - The keys around WASD, the number row and the mouse side buttons follow the WASDBars layout: they fire the cluster and action bar 2 only on characters using that layout, and every other character keeps its own keys. WASDBars never changes your saved keybinds any more.
