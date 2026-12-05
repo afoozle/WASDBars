@@ -3,7 +3,7 @@ local HotkeyText = ns.HotkeyText
 local PageText = {}
 ns.PageText = PageText
 
--- The text above the cluster while action bar 1 isn't on page 1, where the
+-- The text beside the cluster while action bar 1 isn't on page 1, where the
 -- game doesn't swap in the stance or form bar; nil on page 1.
 -- pageOneKey: the first key bound to page 1 (ACTIONPAGE1), or nil.
 function PageText.describePage(page, pageOneKey)

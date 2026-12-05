@@ -24,7 +24,7 @@ Decisions from the grilling on 2026-12-05.
 
 ## 5. Page label
 - Game source (Forever branch of `Gethe/wow-ui-source`, `d9c22e32`): `Blizzard_ActionBarController/ActionBarController.lua:167` uses the bonus (form/stance) bar only when `C_ActionBar.GetActionBarPage() == 1`. Shift-1…6 (`ACTIONPAGE1`–`6`) and Shift-mousewheel change the page. `ACTIONBAR_PAGE_CHANGED` fires on a change. The page number the game shows beside action bar 1 (`MainActionBar.ActionBarPageNumber`) is hidden on the WASDBars layout.
-- A font string on WASDBars' own (non-secure) frame, centred above the cluster so it moves and scales with it, orange (as setup's warning), game font. It is plain text, so it updates in combat without the combat queue.
+- A font string on WASDBars' own (non-secure) frame, to the right of the cluster (above it is the chat box), so it moves and scales with it, orange (as setup's warning), game font. It is plain text, so it updates in combat without the combat queue.
 - Shown only on the WASDBars layout while the page isn't 1. Text: "Page 4 · Shift-1 for page 1", naming the first key bound to `ACTIONPAGE1` (`GetBindingKey`); with none bound: "Page 4: stances won't change these buttons". The text comes from a pure, tested function.
 - Updates on `ACTIONBAR_PAGE_CHANGED`, `UPDATE_BINDINGS` and the layout follow.
 

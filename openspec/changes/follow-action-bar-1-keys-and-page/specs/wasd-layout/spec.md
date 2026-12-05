@@ -1,11 +1,11 @@
 ## ADDED Requirements
 
 ### Requirement: Page label
-On "WASDBars", while action bar 1 isn't on page 1, orange text centred above the cluster SHALL name the page and the first key bound to page 1. It SHALL be hidden on page 1 and on other layouts, and SHALL update in and out of combat.
+On "WASDBars", while action bar 1 isn't on page 1, orange text beside the cluster (right of it) SHALL name the page and the first key bound to page 1. It SHALL be hidden on page 1 and on other layouts, and SHALL update in and out of combat.
 
 #### Scenario: Paged by accident
 - **WHEN** the player presses Shift-4 on "WASDBars"
-- **THEN** "Page 4 · Shift-1 for page 1" shows above the cluster
+- **THEN** "Page 4 · Shift-1 for page 1" shows beside the cluster
 
 #### Scenario: Back to page 1
 - **WHEN** the player presses Shift-1

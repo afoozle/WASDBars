@@ -9,7 +9,7 @@ All notable changes to WASDBars. The format follows [Keep a Changelog](https://k
 - Setup's list of what's left without a key only names keys action bar 2 really takes.
 
 ### Added
-- Orange text above the cluster when action bar 1 is off page 1 (Shift-1 to Shift-6 page it), where your stances and forms don't change the buttons, naming the key back to page 1.
+- Orange text beside the cluster when action bar 1 is off page 1 (Shift-1 to Shift-6 page it), where your stances and forms don't change the buttons, naming the key back to page 1.
 
 ## [1.3.0] - 2026-12-04
 

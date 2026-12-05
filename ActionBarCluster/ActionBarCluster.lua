@@ -13,7 +13,7 @@ local clusterFrame
 -- { button, measuredKey } for action bar 1's 12 buttons
 local actionButtonKeys = {}
 local areActionButtonsInCluster = false
--- above the cluster while action bar 1 is off page 1 (PageText); hidden with the cluster on other layouts
+-- beside the cluster while action bar 1 is off page 1 (PageText); hidden with the cluster on other layouts
 local pageLabel
 local PAGE_LABEL_COLOR = { 1, 0.5, 0.25 }
 
@@ -136,8 +136,9 @@ function ActionBarCluster.buildActionBarCluster()
   clusterFrame:SetSize(measuredCluster.width, measuredCluster.height)
   clusterFrame:Hide()
   ActionBarCluster.clusterFrame = clusterFrame
-  pageLabel = clusterFrame:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
-  pageLabel:SetPoint("BOTTOM", clusterFrame, "TOP", 0, 6)
+  -- beside the cluster: above it is the chat box
+  pageLabel = clusterFrame:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+  pageLabel:SetPoint("LEFT", clusterFrame, "RIGHT", 10, 0)
   pageLabel:SetTextColor(unpack(PAGE_LABEL_COLOR))
   ActionBarCluster.updatePageLabel()
   for _, measuredKey in ipairs(measuredCluster.measuredKeys) do

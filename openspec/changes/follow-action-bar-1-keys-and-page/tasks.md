@@ -16,7 +16,7 @@
 
 ## 3. Page label
 - [x] 3.1 Test first: the label text (page, key for page 1, no key)
-- [x] 3.2 Orange text above the cluster, shown only off page 1 on the layout; updates on page change, keybind change and layout follow
+- [x] 3.2 Orange text beside the cluster, shown only off page 1 on the layout; updates on page change, keybind change and layout follow
 
 ## 4. Docs
 - [x] 4.1 Specs `key-binding-setup`, `wasd-layout`; Purpose lines in `openspec/specs/` if they change
@@ -25,7 +25,7 @@
 
 ## 5. In game
 Keybind and action-button code changed, so all of these:
-- [ ] 5.1 Default keys: on the layout Q…V, M4/M5 fire the cluster and 1…= action bar 2, labels right (same as v1.3.0)
+- [x] 5.1 Default keys: on the layout Q…V, M4/M5 fire the cluster and 1…= action bar 2, labels right (same as v1.3.0)
 - [ ] 5.2 Bind action bar 1 to \`, 1 … - in Key Bindings while on the layout: action bar 2 follows straight away, labels too; `=` does its own thing
 - [ ] 5.3 Bind Q to Action Button 1: chat line once; Q still fires the cluster; reload shows it once more
 - [ ] 5.4 Switch to Modern and back: keys and labels follow both ways; no repeated clash line
