@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/icon.png" alt="WASDBars icon: Q W E R, A S D F and Z X C V keys with W, A, S and D lit in gold" width="160">
+  <img src="https://raw.githubusercontent.com/afoozle/WASDBars/main/docs/images/icon.png" alt="WASDBars icon: Q W E R, A S D F and Z X C V keys with W, A, S and D lit in gold" width="160">
 </p>
 
 <h1 align="center">WASDBars</h1>
@@ -120,14 +120,14 @@ Yes. Open Edit Mode, select WASDBars and use the Scale slider. Go wild.
 
 ## Installing
 
-Install it with the [CurseForge app](https://www.curseforge.com/wow/addons/wasdbars), which brings in LibEditMode and LibEditModeOverride for you. Or download the latest zip from [Releases](https://github.com/afoozle/WASDBars/releases/latest) and follow **[INSTALL.md](INSTALL.md)** (Windows and macOS).
+Install it with the [CurseForge app](https://www.curseforge.com/wow/addons/wasdbars), which brings in LibEditMode and LibEditModeOverride for you. Or download the latest zip from [Releases](https://github.com/afoozle/WASDBars/releases/latest) and follow **[INSTALL.md](https://github.com/afoozle/WASDBars/blob/main/INSTALL.md)** (Windows and macOS).
 
 ## Developing
 
-See **[CONTRIBUTING.md](CONTRIBUTING.md)**.
+See **[CONTRIBUTING.md](https://github.com/afoozle/WASDBars/blob/main/CONTRIBUTING.md)**.
 
 Found a bug or have an idea? [Open an issue on GitHub](https://github.com/afoozle/WASDBars/issues). I might even do it if I get motivated. Ultimately this addon scratches an itch for me, it might not for you
 
 ## License
 
-MIT; see [LICENSE](LICENSE).
+MIT; see [LICENSE](https://github.com/afoozle/WASDBars/blob/main/LICENSE).
