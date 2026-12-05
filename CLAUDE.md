@@ -12,7 +12,7 @@ A WoW: Forever addon (interface `16001`, Lua 5.1) that arranges the game's own a
 ## Releasing
 Only when the player asks. On `main` with `make check` passing: add a `CHANGELOG.md` section (fixes bump the patch number, features the minor), commit, `git tag vX.Y.Z`, push `main` and the tag. Watch the Release workflow with `gh run watch`; read failures with `gh run view --log-failed`. Check the zip's contents with a dry run (`gh workflow run release.yml`, then `gh run download`) after changing `.pkgmeta` or adding top-level files. Day-to-day testing never needs a package: the Mac's AddOns folder links to this repo.
 
-The CurseForge description is `README.md` pasted whole by the player after a release (CurseForge's API can't set it), so every link and image in the README is a full URL. Pushing `main` alone never releases; only a `v*` tag does.
+The CurseForge description is `README.md` pasted whole by the player after a release (CurseForge's API can't set it), so every link and image in the README is a full URL. Pushing `main` alone never releases; only a `v*` tag does. After every release, offer to copy the README to the clipboard (`pbcopy < README.md`) for pasting into CurseForge.
 
 ## Commands
 - `make setup`: install dev tools (once, and again after changing `.stylua-version`; CI uses the same StyLua version)
