@@ -129,6 +129,8 @@ local function sayClashesOncePerSession()
 end
 
 local function setTemporaryKeybinds()
+  -- before the comparison: a clashing key leaves the built list unchanged
+  sayClashesOncePerSession()
   local keybindGroups = buildKeybindGroups()
   if KeybindPlan.areSameKeybinds(setKeybindGroups, keybindGroups) then
     return
@@ -142,7 +144,6 @@ local function setTemporaryKeybinds()
     end
   end
   refreshButtonLabels()
-  sayClashesOncePerSession()
 end
 
 local function clearTemporaryKeybinds()

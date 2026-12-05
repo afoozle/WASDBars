@@ -26,11 +26,11 @@
 ## 5. In game
 Keybind and action-button code changed, so all of these:
 - [x] 5.1 Default keys: on the layout Q…V, M4/M5 fire the cluster and 1…= action bar 2, labels right (same as v1.3.0)
-- [ ] 5.2 Bind action bar 1 to \`, 1 … - in Key Bindings while on the layout: action bar 2 follows straight away, labels too; `=` does its own thing
+- [x] 5.2 Bind action bar 1 to \`, 1 … - in Key Bindings while on the layout: action bar 2 follows straight away, labels too; `=` does its own thing
 - [ ] 5.3 Bind Q to Action Button 1: chat line once; Q still fires the cluster; reload shows it once more
 - [ ] 5.4 Switch to Modern and back: keys and labels follow both ways; no repeated clash line
 - [ ] 5.5 Setup window on a character not on the layout: the extra line with \` … -; the "lose" list doesn't name `=`
-- [ ] 5.6 Shift-4: label shows "Page 4 · Shift-1 for page 1"; Shift-1 hides it; works in combat; not shown on Modern
+- [x] 5.6 Shift-4: label shows "Page 4 · Shift-1 for page 1"; Shift-1 hides it; works in combat; not shown on Modern
 - [ ] 5.6a Fresh setup (Deutscheb, or a new WASDBars layout): the chat window sits high enough that the page label clears its edit box
 - [ ] 5.7 Put Action Button keys back to defaults afterwards
 - [ ] 5.8 No errors in `!BugGrabber.lua`
