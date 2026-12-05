@@ -16,7 +16,7 @@
 
 ## 3. Page label
 - [x] 3.1 Test first: the label text (page, key for page 1, no key)
-- [x] 3.2 Orange text beside the cluster, shown only off page 1 on the layout; updates on page change, keybind change and layout follow
+- [x] 3.2 Orange text above the cluster, shown only off page 1 on the layout; updates on page change, keybind change and layout follow
 
 ## 4. Docs
 - [x] 4.1 Specs `key-binding-setup`, `wasd-layout`; Purpose lines in `openspec/specs/` if they change
@@ -31,5 +31,6 @@ Keybind and action-button code changed, so all of these:
 - [ ] 5.4 Switch to Modern and back: keys and labels follow both ways; no repeated clash line
 - [ ] 5.5 Setup window on a character not on the layout: the extra line with \` … -; the "lose" list doesn't name `=`
 - [ ] 5.6 Shift-4: label shows "Page 4 · Shift-1 for page 1"; Shift-1 hides it; works in combat; not shown on Modern
+- [ ] 5.6a Fresh setup (Deutscheb, or a new WASDBars layout): the chat window sits high enough that the page label clears its edit box
 - [ ] 5.7 Put Action Button keys back to defaults afterwards
 - [ ] 5.8 No errors in `!BugGrabber.lua`

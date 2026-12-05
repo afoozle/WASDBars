@@ -14,7 +14,8 @@ local WASD_LAYOUT_NAME = WasdLayoutSettings.WASD_LAYOUT_NAME
 local OFFER_POPUP = "WASDBARS_OFFER_SETUP"
 -- the cluster's bottom edge on a new layout, in screen units, and the space
 -- between its top and the chat window, which leaves room for the chat's edit box
-local CLUSTER_Y, CHAT_GAP = 12, 40
+-- and, above the cluster, its page label (ActionBarCluster.lua)
+local CLUSTER_Y, CHAT_GAP = 12, 64
 
 local hasCheckedOfferThisLogin = false
 
