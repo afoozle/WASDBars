@@ -2,7 +2,7 @@
 
 All notable changes to WASDBars. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.3.1] - 2026-12-06
 
 ### Changed
 - On the WASDBars layout action bar 2 takes action bar 1's keys, instead of always 1–0, - and =. Change them in Key Bindings and action bar 2 follows straight away. A key action bar 1 has that's also a WASDBars key (Q, Shift-C…) stays with WASDBars, and chat says so.
