@@ -178,8 +178,12 @@ function ActionBarCluster.refreshHotkeys()
   end
 end
 
--- After the page or keybinds change. Font strings aren't protected, so this is safe in combat.
+-- After the page or keybinds change; keybinds also load before the cluster is built.
+-- Font strings aren't protected, so this is safe in combat.
 function ActionBarCluster.updatePageLabel()
+  if not pageLabel then
+    return
+  end
   local pageText = PageText.describePage(C_ActionBar.GetActionBarPage(), GetBindingKey("ACTIONPAGE1"))
   pageLabel:SetText(pageText or "")
   pageLabel:SetShown(pageText ~= nil)
