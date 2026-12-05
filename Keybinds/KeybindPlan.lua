@@ -157,28 +157,21 @@ local function joinWithAnd(words)
   return table.concat(words, ", ", 1, #words - 1) .. " and " .. words[#words]
 end
 
-local ONE_CLASH = "%s is on action bar 1 and is a WASDBars key, so on the WASDBars layout action bar 2's button %s doesn't get it. "
-  .. "Give it another key in Key Bindings."
-local SEVERAL_CLASHES = "%s are on action bar 1 and are WASDBars keys, so on the WASDBars layout action bar 2's %s%s don't get them. "
-  .. "Give them other keys in Key Bindings."
+local ONE_CLASH = "You have bound %s to a custom button, WASDBars is now overwriting that bind, please choose another option in Key Bindings."
+local SEVERAL_CLASHES = "You have bound %s to custom buttons, WASDBars is now overwriting those binds, " .. "please choose other options in Key Bindings."
 
 -- The chat line for the clashes, or nil without any.
 function KeybindPlan.describeClashes(clashes)
-  local keyLabels, buttonNumbers, isButtonNamed = {}, {}, {}
+  local keyLabels = {}
   for _, clash in ipairs(clashes) do
-    table.insert(keyLabels, HotkeyText.labelKey(clash.key))
-    if not isButtonNamed[clash.buttonNumber] then
-      isButtonNamed[clash.buttonNumber] = true
-      table.insert(buttonNumbers, tostring(clash.buttonNumber))
-    end
+    table.insert(keyLabels, "'" .. HotkeyText.labelKey(clash.key) .. "'")
   end
   if #clashes == 0 then
     return nil
   elseif #clashes == 1 then
-    return ONE_CLASH:format(keyLabels[1], buttonNumbers[1])
+    return ONE_CLASH:format(keyLabels[1])
   end
-  local buttonWords = #buttonNumbers == 1 and "button " or "buttons "
-  return SEVERAL_CLASHES:format(joinWithAnd(keyLabels), buttonWords, joinWithAnd(buttonNumbers))
+  return SEVERAL_CLASHES:format(joinWithAnd(keyLabels))
 end
 
 -- "Q=ACTIONBUTTON1;E=ACTIONBUTTON2;…", in group order.

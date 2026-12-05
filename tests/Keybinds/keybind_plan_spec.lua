@@ -202,17 +202,15 @@ describe("KeybindPlan", function()
       end)
 
       it("names one clash", function()
-        assert.equal(
-          "Q is on action bar 1 and is a WASDBars key, so on the WASDBars layout action bar 2's button 1 doesn't get it. "
-            .. "Give it another key in Key Bindings.",
-          KeybindPlan.describeClashes({ { key = "Q", buttonNumber = 1 } })
-        )
+        local message = "You have bound 'Q' to a custom button, WASDBars is now overwriting that bind, please choose another option in Key Bindings."
+        assert.equal(message, KeybindPlan.describeClashes({ { key = "Q", buttonNumber = 1 } }))
       end)
 
-      it("names several clashes in one line, each button once", function()
+      it("names several clashes in one line", function()
+        local message = "You have bound 'Q', 'E' and 'Shift-C' to custom buttons, WASDBars is now overwriting those binds, "
+          .. "please choose other options in Key Bindings."
         assert.equal(
-          "Q, E and Shift-C are on action bar 1 and are WASDBars keys, so on the WASDBars layout action bar 2's buttons 1 and 3 "
-            .. "don't get them. Give them other keys in Key Bindings.",
+          message,
           KeybindPlan.describeClashes({
             { key = "Q", buttonNumber = 1 },
             { key = "E", buttonNumber = 1 },

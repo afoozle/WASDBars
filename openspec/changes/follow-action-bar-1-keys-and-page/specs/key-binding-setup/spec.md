@@ -79,11 +79,11 @@ When setup will move the character onto "WASDBars" (creating or switching to it)
 ## ADDED Requirements
 
 ### Requirement: Clash message
-When a key on action bar 1 is also a WASD key or Shift-C, the addon SHALL say so in one chat line on "WASDBars", naming the keys and the action bar 2 buttons that don't get them. It SHALL be shown only when the set of clashing keys differs from the last one shown this session.
+When a key on action bar 1 is also a WASD key or Shift-C, the addon SHALL say so in one chat line on "WASDBars", naming the keys. It SHALL be shown only when the set of clashing keys differs from the last one shown this session.
 
 #### Scenario: Clash
 - **WHEN** Action Button 1 is bound to Q and the character is on "WASDBars"
-- **THEN** chat shows "WASDBars: Q is on action bar 1 and is a WASDBars key, so on the WASDBars layout action bar 2's button 1 doesn't get it. Give it another key in Key Bindings."
+- **THEN** chat shows "WASDBars: You have bound 'Q' to a custom button, WASDBars is now overwriting that bind, please choose another option in Key Bindings."
 
 #### Scenario: No repeat
 - **WHEN** the player switches to another layout and back with the same clash
