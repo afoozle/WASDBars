@@ -1,7 +1,8 @@
 local ADDON, ns = ...
 
--- The only keybinds the addon ever sets, as temporary keybinds while on the
--- WASDBars layout. `keyLabel` replaces the game's key name in the setup window.
+-- The keybinds the addon always sets, as temporary keybinds while on the
+-- WASDBars layout; KeybindPlan.buildKeybindGroups adds the number row, from
+-- action bar 1's keys. `keyLabel` replaces the game's key name in the setup window.
 ns.KeybindGroups = {
   {
     name = "WASD keys",
@@ -21,16 +22,7 @@ ns.KeybindGroups = {
     },
   },
   {
-    name = "number row",
-    keybinds = {},
-  },
-  {
     name = "character sheet",
     keybinds = { { key = "SHIFT-C", action = "TOGGLECHARACTER0", keyLabel = "Shift-C" } },
   },
 }
-
--- 1-9, 0, - and = fire action bar 2's buttons 1-12
-for i, key in ipairs({ "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "=" }) do
-  table.insert(ns.KeybindGroups[2].keybinds, { key = key, action = "MULTIACTIONBAR1BUTTON" .. i })
-end

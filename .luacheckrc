@@ -23,6 +23,7 @@ read_globals = {
   "MultiBarBottomLeft",
   "StaticPopup_Show",
   "GetBindingKey",
+  "C_ActionBar",
   "C_Timer",
   "GetShapeshiftFormInfo",
   "C_Spell",

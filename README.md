@@ -30,7 +30,7 @@ Built for a feral druid who got tired of forgetting what each form had its keys 
 
 - **The WASD cluster:** action bar 1's twelve buttons move into the shape of Q, E, R, T, F, G, Z, X, C, V and the two mouse side buttons, with W, A, S and D drawn between them as arrow keys.
 - **Your buttons:** they are the game's own buttons, so they still change with your form or stance, show cooldowns and range, and you can change them by just dragging and dropping.
-- **Action bar 2 takes action bar 1's place:** it sits exactly where action bar 1 was and gets action bar 1's border and button frames, with the number row 1–0, - and = firing it.
+- **Action bar 2 takes action bar 1's place:** it sits exactly where action bar 1 was and gets action bar 1's border and button frames, and action bar 1's keys (1–0, - and = unless you've changed them).
 - **Move and scale it in Edit Mode:** select WASDBars like any other bar, drag it, or change its scale.
 - **Large key labels:** each button shows its key in big text at the bottom, or the game's own small corner text if you prefer.
 
@@ -101,6 +101,14 @@ C is in the cluster, so Shift-C opens your character sheet on the WASDBars layou
 **I rebound Q in Key Bindings and nothing happened?**
 
 On the WASDBars layout the cluster's keys belong to the cluster. Your new bind is saved and works on every other layout. Any key outside the cluster works everywhere.
+
+**How do I change action bar 2's keys?**
+
+Bind them to action bar 1 in Key Bindings ("Action Button 1" to "Action Button 12"). On the WASDBars layout action bar 2 takes whatever keys action bar 1 has, straight away. Put a cluster key like Q there and the cluster keeps it; WASDBars tells you in chat.
+
+**My stances stopped changing the buttons, and there's orange "Page 4" text above them?**
+
+You've paged action bar 1 (Shift-1 to Shift-6, or Shift and the mouse wheel, do that), and the game only swaps in your stance or form bar on page 1. Press the key the text names, Shift-1 out of the box, to go back.
 
 **Can I make it bigger?**
 

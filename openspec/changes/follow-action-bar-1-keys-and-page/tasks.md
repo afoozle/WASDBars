@@ -4,24 +4,24 @@
 - [x] 0.1 Grill (2026-12-05, `design.md`)
 
 ## 1. Action bar 2's keys
-- [ ] 1.1 Test first: build the temporary keybind list from the cluster keys, Shift-C and action bar 1's saved keys (default keys give v1.3.0's list; \` … -; two keys on one button; unbound button; clash with Q and with Shift-C)
-- [ ] 1.2 Test first: find the clashes, and the chat line for them
-- [ ] 1.3 Game file reads action bar 1's saved keys and sets the built list; labels from the list that's set
-- [ ] 1.4 Rebuild on `UPDATE_BINDINGS` on the layout, only when the list differs, through the combat queue
-- [ ] 1.5 Clash message once per set of clashing keys per session
+- [x] 1.1 Test first: build the temporary keybind list from the cluster keys, Shift-C and action bar 1's saved keys (default keys give v1.3.0's list; \` … -; two keys on one button; unbound button; clash with Q and with Shift-C)
+- [x] 1.2 Test first: find the clashes, and the chat line for them
+- [x] 1.3 Game file reads action bar 1's saved keys and sets the built list; labels from the list that's set
+- [x] 1.4 Rebuild on `UPDATE_BINDINGS` on the layout, only when the list differs, through the combat queue
+- [x] 1.5 Clash message once per set of clashing keys per session
 
 ## 2. Setup window
-- [ ] 2.1 "Lose" list from the built list
-- [ ] 2.2 Line under the key picture when action bar 1's keys aren't 1 … =
+- [x] 2.1 "Lose" list from the built list
+- [x] 2.2 Line under the key picture when action bar 1's keys aren't 1 … =
 
 ## 3. Page label
-- [ ] 3.1 Test first: the label text (page, key for page 1, no key)
-- [ ] 3.2 Orange text above the cluster, shown only off page 1 on the layout; updates on page change, keybind change and layout follow
+- [x] 3.1 Test first: the label text (page, key for page 1, no key)
+- [x] 3.2 Orange text above the cluster, shown only off page 1 on the layout; updates on page change, keybind change and layout follow
 
 ## 4. Docs
-- [ ] 4.1 Specs `key-binding-setup`, `wasd-layout`; Purpose lines in `openspec/specs/` if they change
-- [ ] 4.2 README FAQ (Key Bindings' Action Button entries on the layout; the page label), CHANGELOG `[Unreleased]`
-- [ ] 4.3 `openspec validate follow-action-bar-1-keys-and-page --strict`, `make check`
+- [x] 4.1 Specs `key-binding-setup`, `wasd-layout`; Purpose lines in `openspec/specs/` if they change
+- [x] 4.2 README FAQ (Key Bindings' Action Button entries on the layout; the page label), CHANGELOG `[Unreleased]`
+- [x] 4.3 `openspec validate follow-action-bar-1-keys-and-page --strict`, `make check`
 
 ## 5. In game
 Keybind and action-button code changed, so all of these:

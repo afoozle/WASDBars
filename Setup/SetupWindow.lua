@@ -165,6 +165,11 @@ end
 local function addKeybindLines(actionsLosingTheirKey)
   addHeading("Your new hotkeys will look like this:")
   addKeyPicture()
+  -- the picture shows 1 to = on action bar 2, which is right only for action bar 1's default keys
+  local numberRowKeyLabels = ns.Keybinds.findUnusualNumberRowKeyLabels()
+  if numberRowKeyLabels then
+    addText("GameFontHighlight", "Action bar 2 uses your action bar 1 keys: " .. table.concat(numberRowKeyLabels, ", "), 0, 14)
+  end
   if #actionsLosingTheirKey > 0 then
     addHeading("You will lose the following hotkey binds:", ORANGE)
     addLostKeyTable(actionsLosingTheirKey)

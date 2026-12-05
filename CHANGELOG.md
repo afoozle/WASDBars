@@ -2,6 +2,15 @@
 
 All notable changes to WASDBars. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- On the WASDBars layout action bar 2 takes action bar 1's keys, instead of always 1–0, - and =. Change them in Key Bindings and action bar 2 follows straight away. A key action bar 1 has that's also a WASDBars key (Q, Shift-C…) stays with WASDBars, and chat says so.
+- Setup's list of what's left without a key only names keys action bar 2 really takes.
+
+### Added
+- Orange text above the cluster when action bar 1 is off page 1 (Shift-1 to Shift-6 page it), where your stances and forms don't change the buttons, naming the key back to page 1.
+
 ## [1.3.0] - 2026-12-04
 
 ### Changed

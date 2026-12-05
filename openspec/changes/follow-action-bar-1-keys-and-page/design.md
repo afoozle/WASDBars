@@ -11,7 +11,7 @@ Decisions from the grilling on 2026-12-05.
 
 ## 2. Clashes
 - A key that's both on action bar 1 and a cluster key (Q…V, the mouse side buttons) or Shift-C stays with the cluster or character sheet. The action bar 2 button keeps any other key it has.
-- One chat line names the clash, e.g. "WASDBars: Q is on action bar 1 and in the cluster, so action bar 2's button 1 has no key on the WASDBars layout. Give it another key in Key Bindings." Several clashes go in one line. A deliberate exception to "fail quietly".
+- One chat line names the clash, e.g. "WASDBars: Q is on action bar 1 and is a WASDBars key, so on the WASDBars layout action bar 2's button 1 doesn't get it. Give it another key in Key Bindings." (worded during the build so it stays true when the button has another key, and for Shift-C) Several clashes go in one line. A deliberate exception to "fail quietly".
 - Shown when the keys are set on the layout, only when the set of clashing keys differs from the last one shown this session (a layout switch back and forth doesn't repeat it; a reload does).
 
 ## 3. Following changes
