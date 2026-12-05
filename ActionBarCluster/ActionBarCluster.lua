@@ -2,6 +2,7 @@ local ADDON, ns = ...
 local ClusterKeys = ns.ClusterKeys
 local ClusterGeometry = ns.ClusterGeometry
 local HotkeyText = ns.HotkeyText
+local PageText = ns.PageText
 local ActionBarCluster = {}
 ns.ActionBarCluster = ActionBarCluster
 
@@ -12,6 +13,9 @@ local clusterFrame
 -- { button, measuredKey } for action bar 1's 12 buttons
 local actionButtonKeys = {}
 local areActionButtonsInCluster = false
+-- above the cluster while action bar 1 is off page 1 (PageText); hidden with the cluster on other layouts
+local pageLabel
+local PAGE_LABEL_COLOR = { 1, 0.5, 0.25 }
 
 -- The hotkey text, made larger and moved to bottom centre, with mouse buttons
 -- shortened to M4/M5. The game sets its range colour; its text is the key that
@@ -132,6 +136,11 @@ function ActionBarCluster.buildActionBarCluster()
   clusterFrame:SetSize(measuredCluster.width, measuredCluster.height)
   clusterFrame:Hide()
   ActionBarCluster.clusterFrame = clusterFrame
+  -- setup leaves room for it between the cluster and the chat box (Setup.lua)
+  pageLabel = clusterFrame:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+  pageLabel:SetPoint("BOTTOM", clusterFrame, "TOP", 0, 6)
+  pageLabel:SetTextColor(unpack(PAGE_LABEL_COLOR))
+  ActionBarCluster.updatePageLabel()
   for _, measuredKey in ipairs(measuredCluster.measuredKeys) do
     local actionButtonNumber = measuredKey.clusterKey.actionButtonNumber
     if actionButtonNumber then
@@ -167,4 +176,15 @@ function ActionBarCluster.refreshHotkeys()
       actionButtonKey.button:UpdateHotkeys(actionButtonKey.button.buttonType)
     end
   end
+end
+
+-- After the page or keybinds change; keybinds also load before the cluster is built.
+-- Font strings aren't protected, so this is safe in combat.
+function ActionBarCluster.updatePageLabel()
+  if not pageLabel then
+    return
+  end
+  local pageText = PageText.describePage(C_ActionBar.GetActionBarPage(), GetBindingKey("ACTIONPAGE1"))
+  pageLabel:SetText(pageText or "")
+  pageLabel:SetShown(pageText ~= nil)
 end

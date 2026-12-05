@@ -38,14 +38,14 @@ describe("KeybindGroups", function()
     assert.same(numbered("ACTIONBUTTON", 12), listField(keybindGroups[1], "action"))
   end)
 
-  it("binds 1-0, - and = to action bar 2's buttons 1-12", function()
-    assert.equal("number row", keybindGroups[2].name)
-    assert.same(numbered("MULTIACTIONBAR1BUTTON", 12), listField(keybindGroups[2], "action"))
-  end)
-
   -- C goes to action bar 1's ninth button
   it("binds Shift-C to the character sheet", function()
-    assert.equal("character sheet", keybindGroups[3].name)
-    assert.same({ { key = "SHIFT-C", action = "TOGGLECHARACTER0", keyLabel = "Shift-C" } }, keybindGroups[3].keybinds)
+    assert.equal("character sheet", keybindGroups[2].name)
+    assert.same({ { key = "SHIFT-C", action = "TOGGLECHARACTER0", keyLabel = "Shift-C" } }, keybindGroups[2].keybinds)
+  end)
+
+  -- the number row is built from action bar 1's keys (KeybindPlan.buildKeybindGroups)
+  it("has no number row of its own", function()
+    assert.equal(2, #keybindGroups)
   end)
 end)

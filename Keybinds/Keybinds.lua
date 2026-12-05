@@ -1,22 +1,41 @@
 local ADDON, ns = ...
 local KeybindGroups = ns.KeybindGroups
 local KeybindPlan = ns.KeybindPlan
+local HotkeyText = ns.HotkeyText
 local Keybinds = {}
 ns.Keybinds = Keybinds
 
 -- The setup keys as temporary keybinds (SetOverrideBinding) while on the
 -- WASDBars layout: never saved, so the game's own keybinds are never changed,
--- and gone on any other layout. The game labels buttons with their saved keys
--- only (GetBindingKey ignores temporary keybinds), so while they are set,
--- WASDBars labels each button with the key that fires it.
+-- and gone on any other layout. Action bar 2 gets action bar 1's saved keys,
+-- read again whenever the saved keybinds change. The game labels buttons with
+-- their saved keys only (GetBindingKey ignores temporary keybinds), so while
+-- they are set, WASDBars labels each button with the key that fires it.
 local keybindOwner = CreateFrame("Frame", "WASDBarsKeybindOwner")
-local keysOfButtonNames = KeybindPlan.mapButtonNamesToKeys(KeybindGroups)
-local areTemporaryKeybindsSet = false
+-- the built list that's set (KeybindPlan.buildKeybindGroups), or nil
+local setKeybindGroups
+-- { [button name] = key } from setKeybindGroups
+local keysOfButtonNames = {}
+-- the clash chat line shown last this session, so it isn't repeated
+local lastClashMessage
+
+-- KeybindPlan's keysOfActionBar1Buttons, from the saved keybinds.
+local function readKeysOfActionBar1Buttons()
+  local keysOfActionBar1Buttons = {}
+  for buttonNumber = 1, 12 do
+    keysOfActionBar1Buttons[buttonNumber] = { GetBindingKey("ACTIONBUTTON" .. buttonNumber) }
+  end
+  return keysOfActionBar1Buttons
+end
+
+local function buildKeybindGroups()
+  return KeybindPlan.buildKeybindGroups(KeybindGroups, readKeysOfActionBar1Buttons())
+end
 
 -- { [key] = action } for every setup key that has one.
-local function readCurrentActions()
+local function readCurrentActions(keybindGroups)
   local currentActions = {}
-  for _, group in ipairs(KeybindGroups) do
+  for _, group in ipairs(keybindGroups) do
     for _, keybind in ipairs(group.keybinds) do
       local action = GetBindingAction(keybind.key)
       if action ~= "" then
@@ -53,7 +72,8 @@ end
 -- KeybindPlan.findActionsLosingTheirKey, from the saved keybinds, with each
 -- action's name for the setup window.
 function Keybinds.findActionsLosingTheirKey()
-  local groupsToChange = KeybindPlan.findGroupsToChange(KeybindGroups, readCurrentActions())
+  local keybindGroups = buildKeybindGroups()
+  local groupsToChange = KeybindPlan.findGroupsToChange(keybindGroups, readCurrentActions(keybindGroups))
   local actionsLosingTheirKey = KeybindPlan.findActionsLosingTheirKey(groupsToChange, readKeysOfEachAction(groupsToChange))
   for _, actionLosingItsKey in ipairs(actionsLosingTheirKey) do
     actionLosingItsKey.actionName = Keybinds.nameAction(actionLosingItsKey.action)
@@ -61,26 +81,64 @@ function Keybinds.findActionsLosingTheirKey()
   return actionsLosingTheirKey
 end
 
--- After the game's UpdateHotkeys.
+-- Action bar 2's keys for the setup window when they aren't 1-9, 0, - and =, or nil.
+function Keybinds.findUnusualNumberRowKeyLabels()
+  local numberRowKeys = KeybindPlan.findUnusualNumberRowKeys(buildKeybindGroups())
+  if not numberRowKeys then
+    return nil
+  end
+  local keyLabels = {}
+  for i, key in ipairs(numberRowKeys) do
+    keyLabels[i] = HotkeyText.labelKey(key)
+  end
+  return keyLabels
+end
+
+-- After the game's UpdateHotkeys. A button WASDBars sets no key for keeps the game's label.
 local function labelButtonWithItsKey(button)
-  if areTemporaryKeybindsSet then
-    button.HotKey:SetText(GetBindingText(keysOfButtonNames[button:GetName()], 1))
+  local key = keysOfButtonNames[button:GetName()]
+  if key then
+    button.HotKey:SetText(GetBindingText(key, 1))
     button.HotKey:Show()
   end
 end
 
+-- Action bar 1's and action bar 2's buttons, which WASDBars labels.
+local function listLabelledButtons()
+  local buttons = {}
+  for buttonNumber = 1, 12 do
+    table.insert(buttons, _G["ActionButton" .. buttonNumber])
+    table.insert(buttons, _G["MultiBarBottomLeftButton" .. buttonNumber])
+  end
+  return buttons
+end
+
 -- The game's UPDATE_BINDINGS alone leaves the saved keys showing.
 local function refreshButtonLabels()
-  for buttonName in pairs(keysOfButtonNames) do
-    local button = _G[buttonName]
+  for _, button in ipairs(listLabelledButtons()) do
     button:UpdateHotkeys(button.buttonType)
   end
 end
 
+local function sayClashesOncePerSession()
+  local clashMessage = KeybindPlan.describeClashes(KeybindPlan.findClashes(KeybindGroups, readKeysOfActionBar1Buttons()))
+  if clashMessage and clashMessage ~= lastClashMessage then
+    ns.ChatMessages.printMessage(clashMessage)
+  end
+  lastClashMessage = clashMessage
+end
+
 local function setTemporaryKeybinds()
-  areTemporaryKeybindsSet = true
+  -- before the comparison: a clashing key leaves the built list unchanged
+  sayClashesOncePerSession()
+  local keybindGroups = buildKeybindGroups()
+  if KeybindPlan.areSameKeybinds(setKeybindGroups, keybindGroups) then
+    return
+  end
+  setKeybindGroups = keybindGroups
+  keysOfButtonNames = KeybindPlan.mapButtonNamesToKeys(keybindGroups)
   ClearOverrideBindings(keybindOwner)
-  for _, group in ipairs(KeybindGroups) do
+  for _, group in ipairs(keybindGroups) do
     for _, keybind in ipairs(group.keybinds) do
       SetOverrideBinding(keybindOwner, false, keybind.key, keybind.action)
     end
@@ -89,7 +147,8 @@ local function setTemporaryKeybinds()
 end
 
 local function clearTemporaryKeybinds()
-  areTemporaryKeybindsSet = false
+  setKeybindGroups = nil
+  keysOfButtonNames = {}
   ClearOverrideBindings(keybindOwner)
   refreshButtonLabels()
 end
@@ -98,8 +157,8 @@ end
 -- they're added, so the cluster then restyles the label and shortens
 -- "Mouse Button 5" to M5.
 function Keybinds.labelButtonsWithTheirKeys()
-  for buttonName in pairs(keysOfButtonNames) do
-    hooksecurefunc(_G[buttonName], "UpdateHotkeys", labelButtonWithItsKey)
+  for _, button in ipairs(listLabelledButtons()) do
+    hooksecurefunc(button, "UpdateHotkeys", labelButtonWithItsKey)
   end
 end
 
@@ -110,6 +169,14 @@ end
 
 function Keybinds.clearKeybindsForWasdLayout()
   ns.CombatQueue.runOutOfCombat("keybinds", clearTemporaryKeybinds)
+end
+
+-- On UPDATE_BINDINGS, which setting the temporary keybinds fires too:
+-- setTemporaryKeybinds sets them only if action bar 1's keys changed them.
+function Keybinds.followSavedKeybinds()
+  if setKeybindGroups then
+    Keybinds.setKeybindsForWasdLayout()
+  end
 end
 
 function Keybinds.nameAction(action)

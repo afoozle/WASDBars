@@ -33,7 +33,8 @@ describe("KeybindPlan", function()
   end
 
   before_each(function()
-    KeybindPlan = load_addon_file("Keybinds/KeybindPlan.lua").KeybindPlan
+    local ns = load_addon_file("ActionBarCluster/HotkeyText.lua")
+    KeybindPlan = load_addon_file("Keybinds/KeybindPlan.lua", ns).KeybindPlan
   end)
 
   describe("findGroupsToChange", function()
@@ -119,6 +120,138 @@ describe("KeybindPlan", function()
     it("leaves out keys that fire no action bar button", function()
       local characterSheetGroup = { name = "character sheet", keybinds = { { key = "SHIFT-C", action = "TOGGLECHARACTER0" } } }
       assert.same({}, KeybindPlan.mapButtonNamesToKeys({ characterSheetGroup }))
+    end)
+  end)
+
+  describe("with action bar 1's keys", function()
+    local characterSheetGroup = { name = "character sheet", keybinds = { { key = "SHIFT-C", action = "TOGGLECHARACTER0" } } }
+    local fixedGroups = { wasdGroup, characterSheetGroup }
+    local defaultKeys = { "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "=" }
+
+    -- { [button number] = { key } }, one key per button
+    local function oneKeyEach(keys)
+      local keysOfActionBar1Buttons = {}
+      for buttonNumber, key in ipairs(keys) do
+        keysOfActionBar1Buttons[buttonNumber] = { key }
+      end
+      return keysOfActionBar1Buttons
+    end
+
+    local function listNumberRow(keybindGroups)
+      local keybinds = {}
+      for _, keybind in ipairs(keybindGroups[2].keybinds) do
+        table.insert(keybinds, keybind.key .. "=" .. keybind.action)
+      end
+      return keybinds
+    end
+
+    describe("buildKeybindGroups", function()
+      it("puts the number row between the WASD keys and the character sheet", function()
+        local keybindGroups = KeybindPlan.buildKeybindGroups(fixedGroups, oneKeyEach(defaultKeys))
+        assert.equal(wasdGroup, keybindGroups[1])
+        assert.equal("number row", keybindGroups[2].name)
+        assert.equal(characterSheetGroup, keybindGroups[3])
+      end)
+
+      it("gives action bar 2 the default number row when action bar 1 has it", function()
+        local numberRow = listNumberRow(KeybindPlan.buildKeybindGroups(fixedGroups, oneKeyEach(defaultKeys)))
+        assert.equal(12, #numberRow)
+        assert.equal("1=MULTIACTIONBAR1BUTTON1", numberRow[1])
+        assert.equal("==MULTIACTIONBAR1BUTTON12", numberRow[12])
+      end)
+
+      it("gives action bar 2 action bar 1's own keys", function()
+        local keys = { "`", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-" }
+        local numberRow = listNumberRow(KeybindPlan.buildKeybindGroups(fixedGroups, oneKeyEach(keys)))
+        assert.equal("`=MULTIACTIONBAR1BUTTON1", numberRow[1])
+        assert.equal("-=MULTIACTIONBAR1BUTTON12", numberRow[12])
+      end)
+
+      it("gives both keys of a button with two", function()
+        local numberRow = listNumberRow(KeybindPlan.buildKeybindGroups(fixedGroups, { { "1", "F1" } }))
+        assert.same({ "1=MULTIACTIONBAR1BUTTON1", "F1=MULTIACTIONBAR1BUTTON1" }, numberRow)
+      end)
+
+      it("gives no key for an unbound button", function()
+        local numberRow = listNumberRow(KeybindPlan.buildKeybindGroups(fixedGroups, { {}, { "2" } }))
+        assert.same({ "2=MULTIACTIONBAR1BUTTON2" }, numberRow)
+      end)
+
+      it("leaves the WASD keys and Shift-C to their own groups", function()
+        local numberRow = listNumberRow(KeybindPlan.buildKeybindGroups(fixedGroups, { { "Q", "H" }, { "SHIFT-C" } }))
+        assert.same({ "H=MULTIACTIONBAR1BUTTON1" }, numberRow)
+      end)
+    end)
+
+    describe("findClashes", function()
+      it("finds none on the default keys", function()
+        assert.same({}, KeybindPlan.findClashes(fixedGroups, oneKeyEach(defaultKeys)))
+      end)
+
+      it("lists action bar 1's keys that the fixed groups use, by button", function()
+        assert.same(
+          { { key = "Q", buttonNumber = 1 }, { key = "SHIFT-C", buttonNumber = 3 } },
+          KeybindPlan.findClashes(fixedGroups, { { "Q", "H" }, { "2" }, { "SHIFT-C" } })
+        )
+      end)
+    end)
+
+    describe("describeClashes", function()
+      it("says nothing without clashes", function()
+        assert.is_nil(KeybindPlan.describeClashes({}))
+      end)
+
+      it("names one clash", function()
+        local message = "You have bound 'Q' to a custom button, WASDBars is now overwriting that bind, please choose another option in Key Bindings."
+        assert.equal(message, KeybindPlan.describeClashes({ { key = "Q", buttonNumber = 1 } }))
+      end)
+
+      it("names several clashes in one line", function()
+        local message = "You have bound 'Q', 'E' and 'Shift-C' to custom buttons, WASDBars is now overwriting those binds, "
+          .. "please choose other options in Key Bindings."
+        assert.equal(
+          message,
+          KeybindPlan.describeClashes({
+            { key = "Q", buttonNumber = 1 },
+            { key = "E", buttonNumber = 1 },
+            { key = "SHIFT-C", buttonNumber = 3 },
+          })
+        )
+      end)
+    end)
+
+    describe("areSameKeybinds", function()
+      it("matches the same keys and actions", function()
+        local keybindGroups = KeybindPlan.buildKeybindGroups(fixedGroups, oneKeyEach(defaultKeys))
+        assert.is_true(KeybindPlan.areSameKeybinds(keybindGroups, KeybindPlan.buildKeybindGroups(fixedGroups, oneKeyEach(defaultKeys))))
+      end)
+
+      it("tells a changed key apart", function()
+        local keys = { "`", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-" }
+        local keybindGroups = KeybindPlan.buildKeybindGroups(fixedGroups, oneKeyEach(defaultKeys))
+        assert.is_false(KeybindPlan.areSameKeybinds(keybindGroups, KeybindPlan.buildKeybindGroups(fixedGroups, oneKeyEach(keys))))
+      end)
+
+      it("tells a missing list apart", function()
+        assert.is_false(KeybindPlan.areSameKeybinds(nil, KeybindPlan.buildKeybindGroups(fixedGroups, {})))
+      end)
+    end)
+
+    describe("findUnusualNumberRowKeys", function()
+      it("says nothing for the default number row", function()
+        assert.is_nil(KeybindPlan.findUnusualNumberRowKeys(KeybindPlan.buildKeybindGroups(fixedGroups, oneKeyEach(defaultKeys))))
+      end)
+
+      it("lists action bar 2's keys when they differ", function()
+        local keys = { "`", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-" }
+        local numberRowKeys = KeybindPlan.findUnusualNumberRowKeys(KeybindPlan.buildKeybindGroups(fixedGroups, oneKeyEach(keys)))
+        assert.same(keys, numberRowKeys)
+      end)
+
+      it("lists them when a button has no key", function()
+        local keys = { "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-" }
+        assert.same(keys, KeybindPlan.findUnusualNumberRowKeys(KeybindPlan.buildKeybindGroups(fixedGroups, oneKeyEach(keys))))
+      end)
     end)
   end)
 

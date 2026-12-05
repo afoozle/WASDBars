@@ -14,6 +14,7 @@ Core/AddonVersion.lua
 ActionBarCluster/ClusterKeys.lua
 ActionBarCluster/ClusterGeometry.lua
 ActionBarCluster/HotkeyText.lua
+ActionBarCluster/PageText.lua
 ActionBarCluster/ClusterPositions.lua
 MainBarReplacement/BarDividers.lua
 Keybinds/KeybindGroups.lua

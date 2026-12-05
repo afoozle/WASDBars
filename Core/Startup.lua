@@ -41,6 +41,13 @@ local function buildAddon()
   ns.WasdLayoutMode.followActiveLayout(ns.EditModeLayouts.findActiveLayoutName())
 end
 
+-- Setting WASDBars' temporary keybinds fires this too.
+local function followKeybindChanges()
+  ns.Keybinds.followSavedKeybinds()
+  ns.ActionBarCluster.refreshHotkeys()
+  ns.ActionBarCluster.updatePageLabel()
+end
+
 local function finishCombat()
   ns.CombatQueue.runWaitingJobs()
   ns.MainBarReplacement.redrawActionBar2ArtIfWaiting()
@@ -50,7 +57,8 @@ eventFrame:SetScript("OnEvent", runEventHandler)
 listenFor("ADDON_LOADED", loadSavedSettings)
 listenFor("PLAYER_LOGIN", buildAddon)
 listenFor("PLAYER_REGEN_ENABLED", finishCombat)
-listenFor("UPDATE_BINDINGS", ns.ActionBarCluster.refreshHotkeys)
+listenFor("UPDATE_BINDINGS", followKeybindChanges)
+listenFor("ACTIONBAR_PAGE_CHANGED", ns.ActionBarCluster.updatePageLabel)
 listenFor("EDIT_MODE_LAYOUTS_UPDATED", ns.Setup.offerSetupOrRemindOncePerLogin)
 
 SLASH_WASDBARS1 = "/wasd"

@@ -38,7 +38,9 @@ Each change builds on the ones before it. Grill the change's spec at the start o
 | 15 | `simplify-after-restructure` ✅ done 2026-11-28, archived | changes to `addon-foundation`, `display-positioning`, `edit-mode-setup`, `key-binding-setup`, `options-panel`, `wasd-layout`; retires `performance-recording` | Dead and overengineered code removed (about 1,770 executable lines, from 2,512 after the restructure), `/wasd perf` and `/wasd setup status` removed, complexity limit of 10; 13-15 built on one branch and released together as v1.2.0 |
 | 16 | `add-curseforge-publishing` ✅ done 2026-11-29, archived | `curseforge-publishing` | Every tag uploads to CurseForge (beta for `-beta` tags), with the two libraries as required dependencies; the README is the listing. Beta v1.2.1-beta.1, then v1.2.1 |
 | 17 | `keybinds-follow-layout` ✅ done 2026-12-04, archived | changes to `key-binding-setup`, `edit-mode-setup`, `wasd-layout`, `options-panel` | The keys are temporary keybinds that follow the WASDBars layout, so each character chooses them with its layout; Shift-C opens the character sheet; saved keybinds and key copies are gone; the setup window shows a picture of the new keys. v1.3.0 |
-| 18 | `upstream-layout-copy` | none | Pull request to LibEditModeOverride: `AddLayout` copying a chosen layout, then swap WASDBars' own copy step for it |
+| 18 | `follow-action-bar-1-keys-and-page` | changes to `key-binding-setup`, `wasd-layout` | On the WASDBars layout action bar 2 gets action bar 1's saved keys (cluster keys and Shift-C win a clash, with a chat line), following Key Bindings changes live; orange text above the cluster when action bar 1 is off page 1 (stances only swap on page 1). v1.3.1 |
+| 19 | `block-bar-paging-keys` (maybe: decide after 1.3.1 is in use) | changes to `key-binding-setup` | Shift-1…6 and Shift-mousewheel do nothing on the WASDBars layout, so action bar 1 can't be paged off page 1 by accident. Needs a spike: can a temporary keybind be "nothing"? |
+| 20 | `upstream-layout-copy` | none | Pull request to LibEditModeOverride: `AddLayout` copying a chosen layout, then swap WASDBars' own copy step for it |
 
 If the spike fails there is no fallback build: stop and rethink (for example, configure an existing bar addon into this shape and keep only the keybind and decoration parts).
 
@@ -127,7 +129,7 @@ Releases are built from `v*` tags by GitHub Actions with the BigWigs packager (`
 
   | Key | Binding command | Bar |
   |---|---|---|
-  | 1–9, 0, -, = | `MULTIACTIONBAR1BUTTON1`–`12` | Action bar 2 (same in every form) |
+  | Action bar 1's saved keys (1–9, 0, -, = by default) | `MULTIACTIONBAR1BUTTON1`–`12` | Action bar 2 (same in every form) |
   | Q, E, R, T, F, G, Z, X, C, V | `ACTIONBUTTON1`–`10` | Action bar 1 (changes with form) |
   | Mouse front side button (usually `BUTTON5`) | `ACTIONBUTTON11` | Action bar 1 |
   | Mouse back side button (usually `BUTTON4`) | `ACTIONBUTTON12` | Action bar 1 |
